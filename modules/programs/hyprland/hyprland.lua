@@ -5,12 +5,6 @@ local function get_binds(...)
   return table.concat(args, " + ")
 end
 
-hl.window_rule({
-  name = "discord workspace 3",
-  match = { class = "^(discord|vesktop|equibop)$" },
-  workspace = "3 silent",
-})
-
 hl.on("window.urgent", function(w)
   if w ~= nil and w.workspace ~= nil then
     hl.dispatch(hl.dsp.focus({ workspace = w.workspace.id }))
