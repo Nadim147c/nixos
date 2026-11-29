@@ -89,7 +89,6 @@ PanelWindow {
                             color: Appearance.material.myOnBackground
                             text: WaybarLyric.title || "Untitled"
                             elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
                             animateChange: true
                             animationDistanceX: 6
                             animationDistanceY: 0
@@ -97,40 +96,36 @@ PanelWindow {
                             font.pixelSize: Appearance.font.pixelSize.larger
                         }
 
-                        StyledText {
+                        RowLayout {
                             Layout.fillWidth: true
-                            color: Appearance.material.myOnSurfaceVariant
-                            text: `  ${WaybarLyric.artist || "Unknown Artist"}`
-                            elide: Text.ElideRight
-                            horizontalAlignment: Text.AlignHCenter
-                            animateChange: true
-                            animationDistanceX: 6
-                            animationDistanceY: 0
-                            font.family: Appearance.font.family.pixel
-                            font.pixelSize: Appearance.font.pixelSize.small
+
+                            MaterialSymbol {
+                                text: "people"
+                            }
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                color: Appearance.material.myOnSurfaceVariant
+                                text: WaybarLyric.artist || "Unknown Artist"
+                                elide: Text.ElideRight
+                                animateChange: true
+                                animationDistanceX: 6
+                                animationDistanceY: 0
+                                font.family: Appearance.font.family.pixel
+                                font.pixelSize: Appearance.font.pixelSize.small
+                            }
                         }
 
                         RowLayout {
                             Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignHCenter
-                            Text {
+                            MaterialSymbol {
+                                text: "album"
+                            }
+                            StyledText {
                                 Layout.fillWidth: true
                                 color: Appearance.material.myOnSurfaceVariant
-                                text: `󰀥  ${WaybarLyric.album || "Single"}`
+                                text: WaybarLyric.album || "Single"
                                 elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignRight
-                                font.family: Appearance.font.family.pixel
-                                font.pixelSize: Appearance.font.pixelSize.small
-                            }
-                            Item {
-                                Layout.preferredWidth: Appearance.space.medium
-                            }
-                            Text {
-                                Layout.fillWidth: true
-                                color: Appearance.material.myOnSurfaceVariant
-                                text: `   ${WaybarLyric.player.identity || "Unknow Player"}`
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignLeft
                                 font.family: Appearance.font.family.pixel
                                 font.pixelSize: Appearance.font.pixelSize.small
                             }

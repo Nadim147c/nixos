@@ -1,6 +1,7 @@
 import QtQuick
 
 QtObject {
+    id: root
     property string main: "Roboto Flex"
     property string numbers: "Rubik"
     property string title: "Gabarito"
@@ -13,4 +14,9 @@ QtObject {
     property string pixel: "Pixelify Sans"
     property string pixel2: "Silkscreen"
     property string clock: "DSEG7 Classic Mini"
+    function fallback(...names) {
+        const font = names.map(x => root[x]).join(", ");
+        console.log(font);
+        return font;
+    }
 }
