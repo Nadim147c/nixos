@@ -318,6 +318,7 @@ PanelWindow {
                                         levels: 32
                                         StyledImage {
                                             anchors.fill: parent
+                                            fillMode: Image.PreserveAspectFit
                                             source: notification.modelData.appIcon
                                         }
                                     }
@@ -352,6 +353,8 @@ PanelWindow {
                                         pixelSize: 2.5
                                         levels: 32
                                         StyledImage {
+                                            anchors.fill: parent
+                                            fillMode: Image.PreserveAspectCrop
                                             source: notification.modelData.image
                                         }
                                     }
