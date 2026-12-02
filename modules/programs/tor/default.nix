@@ -10,5 +10,6 @@ in
     services.tor.settings = {
       SOCKSPort = [ 9150 ];
     };
+    systemd.services.tor.wantedBy = lib.mkForce [ ];
   };
 }
