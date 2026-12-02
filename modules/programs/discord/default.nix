@@ -36,7 +36,7 @@ in
       };
 
       systemd.tmpfiles.rules = [
-        "L+ /run/user/1000/discord-ipc-0 - - - - app/${appId}/discord-ipc-0"
+        "L+ /run/user/1000/discord-ipc-0 - - - - .flatpak/${appId}/xdg-run/discord-ipc-0"
       ];
 
       hj.programs.hyprland = {
