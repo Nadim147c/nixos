@@ -49,12 +49,12 @@ in
       # so module options cannot overwrite them.
       package =
         let
-          baseNavidrome = pkgs.unstable.navidrome.override {
-            navidrome-unwrapped = pkgs.unstable.navidrome-unwrapped.overrideAttrs {
+          baseNavidrome = pkgs.navidrome.override {
+            navidrome-unwrapped = pkgs.navidrome-unwrapped.overrideAttrs {
               patches = [ ./i-hate-album-artists.patch ];
               doCheck = false;
             };
-            wasmPlugins = with pkgs.unstable.pkgsCross.wasi32.navidromePlugins; [
+            wasmPlugins = with pkgs.pkgsCross.wasi32.navidromePlugins; [
               apple-music
               lyrics-plugin
             ];

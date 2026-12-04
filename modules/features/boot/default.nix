@@ -7,8 +7,6 @@
         consoleMode = "max";
       };
       loader.efi.canTouchEfiVariables = true;
-      initrd.systemd.enable = true;
-      initrd.verbose = false;
       consoleLogLevel = 0;
     };
   };

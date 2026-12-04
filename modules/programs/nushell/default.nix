@@ -53,14 +53,11 @@ in
     {
       imports = [
         (mkAliasOptionModule
-          [ "programs" "nushell" "interactiveShellInit" ]
           [ "programs" "nushell" "extraConfig" ]
+          [ "programs" "nushell" "interactiveShellInit" ]
         )
       ];
       options.programs.nushell = {
-        enable = opt.bool false;
-        package = opt.pkg pkgs.nushell;
-        extraConfig = opt.block "";
         sources = opt.list.path [ ];
         init = opt.attrs.block { };
       };

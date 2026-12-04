@@ -1,12 +1,12 @@
 {
   "sonora": {
     "x86_64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.50.3/sonora-v0.50.3-x86_64.flatpak",
-      "sha256": "sha256-mBJ6n2ByOFsbLclD+XQ+xOvdpXi1uJ0wz99+4dHBfPc="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.52.0/sonora-v0.52.0-x86_64.flatpak",
+      "sha256": "sha256-nS64UiQKBsABmrYfYZ2EqVf4FmscNgd/dR0E8DMg60U="
     },
     "aarch64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.50.3/sonora-v0.50.3-aarch64.flatpak",
-      "sha256": "sha256-wXLmF/pTBQGaeEGA+Y7IGFnlYHT7c+t6hjLdn2WLLlA="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.52.0/sonora-v0.52.0-aarch64.flatpak",
+      "sha256": "sha256-DD8UE8uOP2xdPUAQKvePTieCRhS2zQ3L2uFF3tvpCek="
     }
   },
   "photocraft": {
@@ -21,22 +21,22 @@
   },
   "effectcraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-linux-x86_64.flatpak",
-      "sha256": "sha256-okaH85hlx6xv3DRuIiZAy0ZhWZ1KRR+qwBWNc6+8rY4="
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.flatpak",
+      "sha256": "sha256-kGSemSsGTLXAZ4VdrMsZ86PYMuOkM1v0NEHPrjDjDnA="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-linux-aarch64.flatpak",
-      "sha256": "sha256-mddkmHY8Ag38zB73QmW+NNJn323dvXdNvzim27RI7sY="
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-aarch64.flatpak",
+      "sha256": "sha256-/zKHBueA+O1aPojutO/QeQ9AK5IigDJ5gbmENFwsS2Y="
     }
   },
   "filmcraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.flatpak",
-      "sha256": "sha256-ZG7mJ7Obk/5px+y0RyX8lk/UNmDvjPKISz+0jnWawPg="
+      "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.flatpak",
+      "sha256": "sha256-fB1KmfFRI64FgvwNo8RiuwzUex4B4J5Sq2s40emvTYQ="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-aarch64.flatpak",
-      "sha256": "sha256-7EOTtxcH8EypdsAJFy9ARpVXlZ1YFHt7qg5z+xaut2A="
+      "url": "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-aarch64.flatpak",
+      "sha256": "sha256-L9MswITz4+5gFashrJoZmr6NFHDfzmS0WFmqhpQvVqQ="
     }
   }
 }

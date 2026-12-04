@@ -46,5 +46,5 @@ def fraction [f: float] {
   let numerator = $m / $common | math round
   let denominator = $precision / $common | math round
 
-  $numerator + ":" + $denominator
+  return $"($numerator):($denominator)"
 }
