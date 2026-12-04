@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "crane": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "discord-voice-rpc": {
       "inputs": {
         "nixpkgs": [
@@ -128,6 +143,27 @@
         "owner": "nix-community",
         "ref": "master",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "iets": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796495929,
+        "narHash": "sha256-xB8o8KuTduLcbC3Nu0u8KXaR0WRo3eJd0j/U5W07cts=",
+        "owner": "numtide",
+        "repo": "iets",
+        "rev": "b1a968c26c595121fe23bd903c52df7845386435",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "iets",
         "type": "github"
       }
     },
@@ -319,6 +355,7 @@
         "flake-utils": "flake-utils",
         "hjem": "hjem",
         "home-manager": "home-manager",
+        "iets": "iets",
         "import-tree": "import-tree",
         "memify": "memify",
         "nix-flatpak": "nix-flatpak",

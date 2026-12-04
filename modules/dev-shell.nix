@@ -1,6 +1,11 @@
 {
   perSystem =
-    { pkgs, self', ... }:
+    {
+      pkgs,
+      self',
+      inputs',
+      ...
+    }:
     {
       devShells.default = pkgs.mkShell {
         name = "nixos";
@@ -28,6 +33,29 @@
             trap 'systemctl --user restart quickshell.service' EXIT
             quickshell --debug=6767 --waitfordebug -p modules/programs/quickshell/shell.qml
           '';
+
+          fast-switch = pkgs.writeShellApplication {
+            name = "fast-switch";
+            runtimeInputs = builtins.attrValues {
+              inherit (inputs'.iets.packages) default;
+              inherit (pkgs) coreutils dix;
+            };
+            text = ''
+              out_link="$(mktemp -u "/tmp/iets-toplevel.XXXXXX")"
+              trap 'rm -f "$out_link"' EXIT
+
+              iets build ".#nixosConfigurations.$(hostname).config.system.build.toplevel" --out-link "$out_link"
+              new_drv="$(readlink -f "$out_link")"
+              current_drv="$(readlink -f /nix/var/nix/profiles/system)"
+
+              if [ "$current_drv" != "$new_drv" ]; then
+                dix diff "$current_drv" "$new_drv"
+
+                sudo nix-env -p /nix/var/nix/profiles/system --set "$new_drv"
+                sudo "$new_drv/bin/switch-to-configuration" switch
+              fi
+            '';
+          };
         };
         buildInputs = with pkgs; [
           nim

@@ -1,3 +1,6 @@
+fast-switch:
+    fast-switch
+
 switch:
     nh os switch --accept-flake-config .
 
