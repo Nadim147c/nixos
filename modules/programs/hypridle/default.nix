@@ -1,10 +1,8 @@
-{ self, lib, ... }:
-let
-  inherit (lib.hm.generators) toHyprconf;
-  inherit (lib.lists) toList;
-  inherit (lib.meta) getExe getExe';
-  inherit (lib.strings) escapeShellArg;
-in
+{
+  self,
+  lib,
+  ...
+}:
 {
   perSystem =
     { pkgs, self', ... }:
@@ -24,65 +22,97 @@ in
       };
     };
 
-  flake.tree.nixos.gui.hypridle =
+  flake.wrappers.hypridle =
     {
       config,
+      wlib,
       pkgs,
-      system,
       ...
     }:
     let
-      hyprctl = getExe' pkgs.hyprland "hyprctl";
-      pidof = getExe' pkgs.procps "pidof";
-      notify-send = getExe' pkgs.libnotify "notify-send";
-      hyprlock = getExe config.wrappers.hyprlock.wrapper;
-      control = getExe self.packages.${system}.control;
-      turn-off-monitor = escapeShellArg ''hl.dsp.dpms("on")'';
-      turn-on-monitor = escapeShellArg ''hl.dsp.dpms("off")'';
+      turn-off-monitor = lib.escapeShellArg ''hl.dsp.dpms("on")'';
+      turn-on-monitor = lib.escapeShellArg ''hl.dsp.dpms("off")'';
     in
     {
-      packages = toList self.packages.${system}.hyprlock-restore;
+      imports = [ wlib.wrapperModules.hypridle ];
 
-      hj.systemd.services.hypridle = rec {
-        enable = true;
-        description = "Hypridle daemon";
-        partOf = toList "graphical-session.target";
-        after = partOf;
-        wantedBy = partOf;
-        unitConfig = {
-          ConditionEnvironment = "WAYLAND_DISPLAY";
-        };
-        serviceConfig = {
-          ExecStart = getExe pkgs.hypridle;
-          Restart = "always";
-          RestartSec = "10";
+      options.runtimeInputs = lib.mkOption {
+        type = lib.types.listOf lib.types.package;
+        default = builtins.attrValues {
+          inherit (pkgs) hyprland procps libnotify;
+          inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) control hyprlock;
         };
       };
-
-      hj.xdg.config.files."hypr/hypridle.conf" = {
-        generator = attrs: toHyprconf { inherit attrs; };
-        value = {
+      config = {
+        prefixVar = [
+          [
+            "PATH"
+            ":"
+            "${lib.makeBinPath config.runtimeInputs}"
+          ]
+        ];
+        settings = {
           general = {
-            lock_cmd = "${pidof} hyprlock || ${hyprlock}";
+            lock_cmd = "pidof hyprlock || hyprlock";
             before_sleep_cmd = "loginctl lock-session";
-            after_sleep_cmd = "${hyprctl} dispatch ${turn-on-monitor}";
+            after_sleep_cmd = "hyprctl dispatch ${turn-on-monitor}";
           };
           listener = [
             {
               timeout = 295;
-              on-timeout = "${notify-send} 'Locking the session in 5 seconds'";
+              on-timeout = "notify-send 'Locking the session in 5 seconds'";
             }
             {
               timeout = 300;
-              on-timeout = "${pidof} hyprlock || ${control} ${hyprlock}";
+              on-timeout = "pidof hyprlock || control hyprlock";
             }
             {
               timeout = 360;
-              on-timeout = "${hyprctl} dispatch ${turn-off-monitor}";
-              on-resume = "${hyprctl} dispatch ${turn-on-monitor}";
+              on-timeout = "hyprctl dispatch ${turn-off-monitor}";
+              on-resume = "hyprctl dispatch ${turn-on-monitor}";
             }
           ];
         };
+
       };
+    };
+
+  flake.tree.nixos.gui.hypridle =
+    {
+      config,
+      pkgs,
+      self',
+      ...
+    }:
+    {
+      imports = [ self.wrappers.hypridle.install ];
+
+      wrappers.hypridle = {
+        enable = true;
+        runtimeInputs = builtins.attrValues {
+          inherit (pkgs) procps libnotify;
+          inherit (self'.packages) control;
+          hyprlock = config.wrappers.hyprlock.wrapper;
+          hyprland = config.programs.hyprland.package;
+        };
+      };
+
+      packages = lib.singleton self'.packages.hyprlock-restore;
+
+      hj.systemd.services.hypridle = lib.fix (final: {
+        enable = true;
+        description = "Hypridle daemon";
+        partOf = lib.singleton "graphical-session.target";
+        after = final.partOf;
+        wantedBy = final.partOf;
+        unitConfig = {
+          ConditionEnvironment = "WAYLAND_DISPLAY";
+        };
+        serviceConfig = {
+          ExecStart = lib.getExe config.wrappers.hypridle.wrapper;
+          Restart = "always";
+          RestartSec = "10";
+        };
+      });
     };
 }
