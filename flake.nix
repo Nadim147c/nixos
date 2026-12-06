@@ -49,10 +49,6 @@
       url = "https://flakehub.com/f/feel-co/hjem/0.*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     iets = {
       url = "github:numtide/iets";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -114,12 +110,7 @@
     inputs:
     let
       # Put our custom lib function under lib.x
-      specialArgs.lib = inputs.nixpkgs.lib.extend (
-        final: prev: {
-          inherit (inputs.home-manager.lib) hm;
-          x = (import ./lib) final prev;
-        }
-      );
+      specialArgs.lib = inputs.nixpkgs.lib.extend (final: prev: { x = (import ./lib) final prev; });
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs specialArgs; } (inputs.import-tree ./modules);
 }
