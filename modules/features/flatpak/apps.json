@@ -11,12 +11,12 @@
   },
   "photocraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-linux-x86_64.flatpak",
-      "sha256": "sha256-XJ3rWPB71U8yOl2YW+0pW0xbFXieAmUeLyA9Xo7yEaU="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.1/photocraft-0.24.1-linux-x86_64.flatpak",
+      "sha256": "sha256-RWd7ypquDBS/b2I4SarnW7OU/2FbbVsZIZFqg3SXDBc="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-linux-aarch64.flatpak",
-      "sha256": "sha256-DxrAiSTIdrhuCTranoaT+VtVvmE9XueJbU09csXWZ4Y="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.1/photocraft-0.24.1-linux-aarch64.flatpak",
+      "sha256": "sha256-+5p6/NP9Q/zWLmYJubjMrXsMXjIdD8ZU39JJ5YwmWQg="
     }
   },
   "effectcraft": {
