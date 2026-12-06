@@ -264,7 +264,7 @@ PanelWindow {
                         readonly property int timeoutMs: {
                             if (modelData.urgency === NotificationUrgency.Critical)
                                 return 0;
-                            return modelData.expireTimeout > 0 ? modelData.expireTimeout : 5000;
+                            return modelData.expireTimeout > 0 ? modelData.expireTimeout : 20000; // 20s
                         }
 
                         x: entry.slide * width
