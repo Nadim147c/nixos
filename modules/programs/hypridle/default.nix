@@ -25,12 +25,17 @@ in
     };
 
   flake.tree.nixos.gui.hypridle =
-    { pkgs, system, ... }:
+    {
+      config,
+      pkgs,
+      system,
+      ...
+    }:
     let
       hyprctl = getExe' pkgs.hyprland "hyprctl";
       pidof = getExe' pkgs.procps "pidof";
       notify-send = getExe' pkgs.libnotify "notify-send";
-      hyprlock = getExe self.packages.${system}.hyprlock;
+      hyprlock = getExe config.wrappers.hyprlock.wrapper;
       control = getExe self.packages.${system}.control;
       turn-off-monitor = escapeShellArg ''hl.dsp.dpms("on")'';
       turn-on-monitor = escapeShellArg ''hl.dsp.dpms("off")'';
