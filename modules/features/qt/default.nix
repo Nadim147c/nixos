@@ -19,9 +19,6 @@ in
       {
         target = "qtct.colors";
         links = "${config.hj.xdg.data.directory}/color-schemes/Rong.colors";
-        cmds = ''
-          ${getExe' pkgs.coreutils "touch"} ~/.config/dolphinrc
-        '';
       }
     ];
 
