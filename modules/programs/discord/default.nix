@@ -1,8 +1,14 @@
-{ self, lib, ... }:
+{
+  config,
+  self,
+  lib,
+  ...
+}:
 let
   inherit (lib.meta) getExe;
   inherit (lib.strings) escapeShellArg;
   inherit (lib.lists) singleton;
+  inherit (config) username;
   appId = "org.equicord.equibop";
 in
 {
@@ -22,20 +28,22 @@ in
         overrides.settings."${appId}" = {
           Context.filesystems = [
             # keep-sorted start
-            "!xdg-config"
             "!xdg-data"
             "!xdg-download"
             "!xdg-music"
             "!xdg-pictures"
             "!xdg-videos"
             "${config.hj.directory}/.portal"
+            "${config.hj.xdg.config.directory}/equibop"
             "xdg-config/equibop"
             # keep-sorted end
           ];
+          Environment.EQUICORD_USER_DATA_DIR = "${config.hj.xdg.config.directory}/equibop";
         };
       };
 
       systemd.tmpfiles.rules = [
+        "d ${config.hj.xdg.config.directory}/equibop 0755 ${username} users -"
         "L+ /run/user/1000/discord-ipc-0 - - - - .flatpak/${appId}/xdg-run/discord-ipc-0"
       ];
 
@@ -61,17 +69,14 @@ in
         colors = "off";
       };
 
-      # programs.rong.settings.themes = singleton {
-      #   target = "discord.css";
-      #   links = "~/.config/Equicord/settings/quickCss.css";
-      # };
+      programs.rong.settings.themes = singleton {
+        target = "discord.css";
+        links = "~/.config/equibop/settings/quickCss.css";
+      };
 
       hj.xdg.mime-apps =
         lib.x.genMimes
-          [
-            "${appId}.desktop"
-            "discord.desktop"
-          ]
+          [ "${appId}.desktop" "discord.desktop" ]
           [ "x-scheme-handler/discord" ];
     };
 }

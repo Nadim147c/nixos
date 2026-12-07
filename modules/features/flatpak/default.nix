@@ -37,19 +37,19 @@ in
         writeMode = "replace";
         settings.global = {
           Context.filesystems = [
+            # keep-sorted start
+            "!xdg-data"
+            "!xdg-download"
+            "!xdg-music"
+            "!xdg-pictures"
+            "!xdg-videos"
+            "${config.hj.directory}/.portal"
             "/nix/store:ro"
             "/run/current-system/sw/share:ro"
-            "xdg-config/gtkrc-2.0"
             "xdg-config/gtk-3.0"
             "xdg-config/gtk-4.0"
-            "${config.hj.directory}/.portal"
-            "!xdg-download"
-            "!xdg-config"
-            "!xdg-data"
-            "!xdg-videos"
-            "!xdg-pictures"
-            "!xdg-music"
-            "!xdg-download"
+            "xdg-config/gtkrc-2.0"
+            # keep-sorted end
           ];
           Context.sockets = [
             "wayland"
