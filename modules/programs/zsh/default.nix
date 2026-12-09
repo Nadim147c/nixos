@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  inherit (lib.lists) flatten singleton;
+  inherit (lib.lists) flatten;
   inherit (lib.modules) mkAfter;
   inherit (lib.strings) join concatMapAttrsStringSep;
   inherit (lib.filesystem) listFilesRecursive;
@@ -55,5 +55,7 @@ in
         zstyle ':fzf-tab:*' popup-min-size 80 12
       '';
     };
+
+    hj.files.".zshrc".source = config.environment.etc."zshrc".source;
   };
 }
