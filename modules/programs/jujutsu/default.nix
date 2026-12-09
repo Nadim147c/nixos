@@ -2,7 +2,6 @@
 let
   inherit (lib.generators) toJSON;
   inherit (lib.lists) singleton;
-  inherit (lib.meta) getExe;
   inherit (config) username fullname email;
 in
 {
@@ -16,16 +15,17 @@ in
         user.name = fullname;
         user.email = email;
 
+        merge-tools.delta.diff-expected-exit-codes = [
+          0
+          1
+        ];
+
         ui = {
           editor = "nvim";
           default-command = "log";
           diff-editor = ":builtin";
-          diff-formatter = [
-            (getExe pkgs.delta)
-            "--width=$width"
-            "$left"
-            "$right"
-          ];
+          diff-formatter = ":git";
+          pager = "${lib.getExe pkgs.delta}";
         };
 
         signing = {
