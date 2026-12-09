@@ -94,7 +94,7 @@
       url = "https://flakehub.com/f/numtide/treefmt-nix/0.*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    unstable.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/*";
+    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     wrappers = {
       url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";

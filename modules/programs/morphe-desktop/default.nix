@@ -1,9 +1,6 @@
-{ self, lib, ... }:
-let
-  inherit (lib) toList;
-in
+{ lib, ... }:
 {
-  flake.tree.nixos.hack.morphe = { system, ... }: {
-    packages = toList self.packages.${system}.morphe-desktop;
+  flake.tree.nixos.hack.morphe = { pkgs, ... }: {
+    packages = lib.singleton pkgs.unstable.morphe-desktop;
   };
 }
