@@ -51,8 +51,8 @@
               if [ "$current_drv" != "$new_drv" ]; then
                 dix diff "$current_drv" "$new_drv"
 
-                sudo nix-env -p /nix/var/nix/profiles/system --set "$new_drv"
                 sudo "$new_drv/bin/switch-to-configuration" switch
+                sudo nix-env -p /nix/var/nix/profiles/system --set "$new_drv"
               fi
             '';
           };
