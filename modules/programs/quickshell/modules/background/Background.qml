@@ -70,7 +70,8 @@ PanelWindow {
             }
         }
 
-        effect.fragmentShader = getNextEffect();
+        // effect.fragmentShader = getNextEffect();
+        effect.fragmentShader = "./edge.frag.qsb";
 
         anim.restart();
     }
