@@ -101,7 +101,7 @@ in
       ];
       settings = settings // {
         source = pkgs.replaceVars ./hyprlock.conf {
-          image = toString ./../../../wallpaper.png;
+          image = ./../../../wallpaper.png;
         };
       };
     };
