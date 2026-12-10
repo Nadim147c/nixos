@@ -7,34 +7,11 @@ let
     ;
   inherit (lib.strings) concatMapAttrsStringSep;
   inherit (lib.attrsets) filterAttrs;
-  inherit (builtins) fromJSON elem;
   inherit (lib.x) opt;
 
-  notElem = x: l: !(elem x l);
-  # nu --config /dev/null --env-config /dev/null -c 'help commands | where command_type == built-in | get name | each { split row " " | first }  | sort | uniq | to json --raw' | wl-copy
-  nu-builtins = fromJSON /* json */ ''
-    [
-      "abbr","all","ansi","any","append","ast","attr","bits","bytes","cal","cd","char",
-      "chunk-by","chunks","clear","columns","combinations","commandline","compact",
-      "complete","config","cp","date","debug","decode","default","describe","detect",
-      "difference","do","drop","du","each","echo","encode","enumerate","error","every",
-      "exec","exit","explain","explore","fill","filter","find","first","flatten",
-      "format","from","generate","get","glob","grid","group-by","hash","headers",
-      "help","hide-env","histogram","history","http","idx","ignore","input","insert",
-      "inspect","interleave","intersect","into","is-admin","is-empty","is-not-empty",
-      "is-redirected","is-terminal","items","job","join","keybindings","kill","last",
-      "length","let-env","lines","load-env","ls","math","matrix","merge","metadata",
-      "mkdir","mktemp","move","mv","nu-check","nu-highlight","open","overlay","panic",
-      "par-each","parse","path","peek","permutations","plugin","port","prepend",
-      "print","ps","query","random","reduce","reject","rename","reverse","rm","roll",
-      "rotate","run-external","run-internal","save","schema","scope","select","semver",
-      "seq","shuffle","skip","sleep","slice","sort","sort-by","split","start","stor",
-      "str","sys","table","take","tee","term","timeit","to","touch","transpose",
-      "tutor","ulimit","umask","uname","union","uniq","uniq-by","unlet","update",
-      "upsert","url","values","version","view","watch","which","whoami","window",
-      "with-env","wrap","zip"
-    ]
-  '';
+  isNotNuBuiltin = x: !(builtins.elem x nu-builtins);
+  # nu --config /dev/null --env-config /dev/null -c 'help commands | where command_type == built-in | get name | each { split row " " | first }  | sort | uniq | to json' | wl-copy
+  nu-builtins = lib.importJSON ./cmds.json;
 in
 {
   flake.tree.nixos.base.common =
@@ -47,7 +24,7 @@ in
       extraInit = concatMapAttrsStringSep "\n" makeSource cfg.init;
       sources = lib.concatMapStringsSep "\n" (file: "source ${file}") cfg.sources;
       alias =
-        filterAttrs (name: _: notElem name nu-builtins) shellAliases
+        filterAttrs (isNotNuBuiltin |> lib.const) shellAliases
         |> concatMapAttrsStringSep "\n" (name: value: "alias ${name} = ${value}");
     in
     {
