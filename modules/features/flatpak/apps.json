@@ -1,22 +1,22 @@
 {
   "sonora": {
     "x86_64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.52.0/sonora-v0.52.0-x86_64.flatpak",
-      "sha256": "sha256-nS64UiQKBsABmrYfYZ2EqVf4FmscNgd/dR0E8DMg60U="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.53.0/sonora-v0.53.0-x86_64.flatpak",
+      "sha256": "sha256-tWWRMfl/04qkzOcDbng5cfd0QfCMVImpiA/Du2KUA4g="
     },
     "aarch64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.52.0/sonora-v0.52.0-aarch64.flatpak",
-      "sha256": "sha256-DD8UE8uOP2xdPUAQKvePTieCRhS2zQ3L2uFF3tvpCek="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.53.0/sonora-v0.53.0-aarch64.flatpak",
+      "sha256": "sha256-5nZcew1Ewt34LlkYPQzSRz70haNb8IlN3ZOv5GEWHt8="
     }
   },
   "photocraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.2/photocraft-0.24.2-linux-x86_64.flatpak",
-      "sha256": "sha256-1fXOYfDuvMKazayyFcwW6VrJP6kKzhG+f4EUcBIGk64="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.flatpak",
+      "sha256": "sha256-ZkpD/1r1rguJdk+n2U5nULEpcJAZRvvP4TFTGZj1GY0="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.2/photocraft-0.24.2-linux-aarch64.flatpak",
-      "sha256": "sha256-DE/MT2IMRUAh/4SGz5b9ADcEoNM2ZVSgXXSDfeHbctw="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.flatpak",
+      "sha256": "sha256-gfk7n1dIU0zv/7WUbl8CtpQ7dlHjYij7WasNQQiv0/0="
     }
   },
   "effectcraft": {

@@ -12,7 +12,6 @@
           libsodium
           libssh
           libxml2
-          libz
           openssl
           stdenv.cc.cc
           stdenv.cc.cc.lib
