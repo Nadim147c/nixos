@@ -5,14 +5,12 @@
   ...
 }:
 let
-  inherit (lib.trivial) const;
   inherit (lib.attrsets) attrValues filterAttrs;
   inherit (lib.fixedPoints) fix;
   inherit (lib.lists) singleton;
   inherit (lib.strings) hasPrefix;
   inherit (lib.meta) getExe;
   inherit (lib.modules) mkIf;
-  inherit (lib.strings) makeSearchPath makeBinPath;
 in
 {
   perSystem =
@@ -116,14 +114,17 @@ in
         package = pkgs.quickshell;
         env.FONTCONFIG_DIR = "${self'.packages.systemFonts}";
         prefixVar =
-          let
-            makePathPrefix = name: paths: const [ name ":" paths ] "slop";
-          in
-          [
-            (makePathPrefix "PATH" <| makeBinPath (runtimeInputs ++ quickshellScripts))
-            (makePathPrefix "QML2_IMPORT_PATH" (makeSearchPath qtQmlPrefix buildInputs))
-            (makePathPrefix "QT_PLUGIN_PATH" (makeSearchPath qtPluginPrefix buildInputs))
-          ];
+          lib.mapAttrsToList
+            (name: paths: [
+              name
+              ":"
+              paths
+            ])
+            {
+              PATH = lib.makeBinPath (runtimeInputs ++ quickshellScripts);
+              QML2_IMPORT_PATH = lib.makeSearchPath qtQmlPrefix buildInputs;
+              QT_PLUGIN_PATH = lib.makeSearchPath qtPluginPrefix buildInputs;
+            };
       };
     };
 
