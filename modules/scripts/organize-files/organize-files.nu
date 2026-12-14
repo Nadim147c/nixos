@@ -50,6 +50,8 @@ def main [
           [apk executable] => $apk_dir
           [_ executable] => $binary_dir
           [torrent _] => $torrent_dir
+          [m3u8 _] => $video_dir
+          [m3u _] => $video_dir
           _ => { error make -u {msg: $"Unknown filetype group=($group) ext=($ext)"} }
         }
 
