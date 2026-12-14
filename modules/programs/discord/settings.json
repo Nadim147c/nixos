@@ -3,6 +3,7 @@
   "autoUpdateNotification": true,
   "useQuickCss": true,
   "themeLinks": [],
+  "disableBackgroundOptimization": true,
   "eagerPatches": false,
   "enabledThemes": [],
   "enabledThemeLinks": [],
@@ -11,13 +12,14 @@
   "themeNames": {},
   "themeActivationModes": {},
   "enableReactDevtools": false,
-  "mainWindowFrameless": true,
+  "mainWindowFrameless": false,
   "frameless": false,
+  "noRoundCorners": false,
   "transparent": false,
   "winCtrlQ": false,
   "windowsMaterial": "none",
   "disableMinSize": false,
-  "winNativeTitleBar": false,
+  "nativeTitleBar": false,
   "plugins": {
     "ChatInputButtonAPI": {
       "enabled": false
@@ -58,6 +60,9 @@
     "AccountPanelServerProfile": {
       "enabled": false
     },
+    "AddAttachments": {
+      "enabled": true
+    },
     "AlwaysAnimate": {
       "enabled": false
     },
@@ -70,10 +75,7 @@
     "AnonymiseFileNames": {
       "enabled": false
     },
-    "AppleMusicRichPresence": {
-      "enabled": false
-    },
-    "AutoDNDWhilePlaying": {
+    "WebRichPresence": {
       "enabled": false
     },
     "BetterFolders": {
@@ -91,20 +93,29 @@
     "BetterRoleDot": {
       "enabled": false
     },
+    "BetterSearch": {
+      "enabled": true
+    },
     "BetterSessions": {
       "enabled": false
     },
     "BetterSettings": {
-      "enabled": false
+      "enabled": true,
+      "disableFade": true,
+      "organizeMenu": true,
+      "eagerLoad": true
     },
     "BetterUploadButton": {
       "enabled": true
+    },
+    "BetterYouTubeEmbeds": {
+      "enabled": false
     },
     "BiggerStreamPreview": {
       "enabled": false
     },
     "BlurNSFW": {
-      "enabled": false
+      "enabled": true
     },
     "CallTimer": {
       "enabled": false
@@ -133,9 +144,6 @@
     "CopyFileContents": {
       "enabled": true
     },
-    "CopyStickerLinks": {
-      "enabled": false
-    },
     "CopyUserURLs": {
       "enabled": false
     },
@@ -159,23 +167,35 @@
     "Decor": {
       "enabled": false
     },
+    "DirectFileDownload": {
+      "enabled": true
+    },
     "DisableCallIdle": {
       "enabled": false
     },
     "DontRoundMyTimestamps": {
       "enabled": true
     },
+    "EditUsers": {
+      "enabled": false
+    },
     "Experiments": {
       "enabled": false
     },
-    "ExpressionCloner": {
-      "enabled": true
+    "ExpressionManager": {
+      "enabled": false
     },
     "F8Break": {
       "enabled": false
     },
     "FakeNitro": {
-      "enabled": true
+      "enabled": true,
+      "enableStickerBypass": true,
+      "enableStreamQualityBypass": true,
+      "enableEmojiBypass": true,
+      "transformEmojis": true,
+      "transformStickers": true,
+      "transformCompoundSentence": false
     },
     "FakeProfileThemes": {
       "enabled": false
@@ -192,9 +212,6 @@
     "FixSpotifyEmbeds": {
       "enabled": false
     },
-    "FixYoutubeEmbeds": {
-      "enabled": false
-    },
     "ForceOwnerCrown": {
       "enabled": true
     },
@@ -204,14 +221,19 @@
     "FullSearchContext": {
       "enabled": false
     },
-    "FullUserInChatbox": {
-      "enabled": false
-    },
     "GameActivityToggle": {
-      "enabled": true
+      "enabled": true,
+      "location": "PANEL",
+      "oldIcon": false
     },
     "GifPaste": {
-      "enabled": false
+      "enabled": true
+    },
+    "GifProviderSwitcher": {
+      "enabled": true,
+      "provider": [
+        "tenor"
+      ]
     },
     "GreetStickerPicker": {
       "enabled": false
@@ -240,14 +262,24 @@
     "IrcColors": {
       "enabled": false
     },
+    "JumpToTop": {
+      "enabled": false
+    },
     "KeepCurrentChannel": {
       "enabled": false
     },
     "LoadingQuotes": {
-      "enabled": true
+      "enabled": true,
+      "replaceEvents": true,
+      "enableDiscordPresetQuotes": false,
+      "additionalQuotes": "",
+      "additionalQuotesDelimiter": "|",
+      "enablePluginPresetQuotes": true
     },
     "MemberCount": {
-      "enabled": true
+      "enabled": true,
+      "memberList": true,
+      "toolTip": true
     },
     "MentionAvatars": {
       "enabled": false
@@ -268,6 +300,9 @@
       "enabled": false
     },
     "MusicRichPresence": {
+      "enabled": false
+    },
+    "MutedServersActivityBadge": {
       "enabled": false
     },
     "MutualGroupDMs": {
@@ -309,9 +344,6 @@
     "NoServerEmojis": {
       "enabled": false
     },
-    "NoSystemBadge": {
-      "enabled": false
-    },
     "NoTypingAnimation": {
       "enabled": true
     },
@@ -325,7 +357,8 @@
       "enabled": false
     },
     "OpenInApp": {
-      "enabled": true
+      "enabled": true,
+      "spotify": true
     },
     "OverrideForumDefaults": {
       "enabled": false
@@ -352,7 +385,12 @@
       "enabled": false
     },
     "PlatformIndicators": {
-      "enabled": true
+      "enabled": true,
+      "colorMobileIndicator": true,
+      "list": true,
+      "showBots": false,
+      "ConsoleIcon": "equicord",
+      "messages": true
     },
     "PreviewMessage": {
       "enabled": false
@@ -367,10 +405,16 @@
       "enabled": false
     },
     "ReadAllNotificationsButton": {
-      "enabled": true
+      "enabled": true,
+      "compact": false
     },
     "RelationshipNotifier": {
-      "enabled": true
+      "enabled": true,
+      "offlineRemovals": true,
+      "groups": true,
+      "servers": true,
+      "friends": true,
+      "friendRequestCancels": true
     },
     "ReplaceGoogleSearch": {
       "enabled": false
@@ -391,9 +435,6 @@
       "enabled": false
     },
     "SecretRingToneEnabler": {
-      "enabled": false
-    },
-    "Summaries": {
       "enabled": false
     },
     "SendTimestamps": {
@@ -451,9 +492,6 @@
       "enabled": false
     },
     "SuperReactionTweaks": {
-      "enabled": false
-    },
-    "TenorGifSearch": {
       "enabled": false
     },
     "TextReplace": {
@@ -516,13 +554,19 @@
     "VolumeBooster": {
       "enabled": true
     },
+    "WebKeybinds": {
+      "enabled": true,
+      "showNavigationButtons": true,
+      "overrideCommonKeybinds": true
+    },
+    "WebScreenShareFixes": {
+      "enabled": true,
+      "betterCodecs": false
+    },
     "WhoReacted": {
       "enabled": false
     },
     "XSOverlay": {
-      "enabled": false
-    },
-    "YoutubeAdblock": {
       "enabled": false
     },
     "AudioPlayerAPI": {
@@ -574,9 +618,17 @@
       "enabled": false
     },
     "BetterActivities": {
-      "enabled": true
+      "enabled": true,
+      "removeGameActivityStatus": false,
+      "memberList": true,
+      "userPopout": true,
+      "hideTooltip": true,
+      "iconSize": 15
     },
     "BetterAudioPlayer": {
+      "enabled": false
+    },
+    "BetterBackreading": {
       "enabled": false
     },
     "BetterBanReasons": {
@@ -591,10 +643,22 @@
     "BetterForwards": {
       "enabled": false
     },
+    "BetterImageEditor": {
+      "enabled": false
+    },
     "BetterInvites": {
       "enabled": false
     },
+    "BetterMutualServers": {
+      "enabled": false
+    },
     "BetterPlusReacts": {
+      "enabled": false
+    },
+    "BetterPollDetails": {
+      "enabled": false
+    },
+    "BetterTimeMention": {
       "enabled": false
     },
     "BlockKeywords": {
@@ -628,9 +692,6 @@
       "enabled": false
     },
     "ClipUpload": {
-      "enabled": false
-    },
-    "ClipsEnhancements": {
       "enabled": false
     },
     "CollapsibleUI": {
@@ -680,13 +741,17 @@
       "removeButtonTooltips": false,
       "removeAudioMenus": true,
       "removeShopAboveDms": true,
-      "removeQuestsAboveDms": true,
+      "removeQuestsAboveDms": false,
       "removeLibraryAboveDms": true,
-      "removeFamilyCenterAboveDms": false,
-      "removeServerBoostInfo": false,
+      "removeFamilyCenterAboveDms": true,
+      "removeServerBoostInfo": true,
       "removeBillingSettings": false,
-      "removeGiftButton": false,
-      "removeUnavailableEmojiPicker": false
+      "removeGiftButton": true,
+      "removeUnavailableEmojiPicker": true,
+      "removeDisplayNameStyles": true,
+      "removeAccountPopoutBadges": false,
+      "removeAccountPopoutOrbs": false,
+      "removeInvisibleWarning": false
     },
     "DisableCameras": {
       "enabled": false
@@ -695,6 +760,10 @@
       "enabled": false
     },
     "DownloadAllAttachments": {
+      "enabled": true,
+      "downloadAllFileTypes": false
+    },
+    "DraftNavigator": {
       "enabled": false
     },
     "DragFavoriteEmotes": {
@@ -702,6 +771,42 @@
     },
     "Dragify": {
       "enabled": false
+    },
+    "DuplicateCategory": {
+      "enabled": false
+    },
+    "EquiTweaks": {
+      "enabled": false,
+      "noMirroredCamera": false,
+      "removeActivitySection": false,
+      "showYourOwnActivityButtons": false,
+      "refreshSlashCommands": false,
+      "forceRoleIcon": false,
+      "accountStandingButton": false,
+      "restoreFileDownloadButton": false,
+      "noBulletPoints": false,
+      "noModalAnimation": false,
+      "disableAdoptTagPrompt": false,
+      "disableHolidayNotifications": false,
+      "jsonGateway": false,
+      "hideVoiceIndicatorForMutedChannels": false,
+      "noOnboarding": false,
+      "removeChannelSuggestions": false,
+      "showAllBadges": false,
+      "gifPickerTyping": false,
+      "enableAutoCorrect": false
+    },
+    "EquibopStreamFixes": {
+      "enabled": true,
+      "unlockQualityOptions": true,
+      "removeResolutionCap": true,
+      "forceEncoderSettings": true,
+      "preventDownscale": true,
+      "keyframeInterval": 5000,
+      "minBitrate": 500,
+      "raiseBitrateCaps": true,
+      "preventFramerateReduction": true,
+      "bitsPerPixelPct": 8
     },
     "EquicordToolbox": {
       "enabled": false
@@ -718,7 +823,7 @@
     "FastDeleteChannels": {
       "enabled": false
     },
-    "FavouriteAnything": {
+    "FavoriteAnything": {
       "enabled": false
     },
     "FileUpload": {
@@ -735,7 +840,8 @@
     },
     "FontLoader": {
       "enabled": true,
-      "selectedFont": "Pixelify Sans"
+      "selectedFont": "Pixelify Sans",
+      "applyOnCodeBlocks": false
     },
     "FrequentQuickSwitcher": {
       "enabled": false
@@ -768,7 +874,10 @@
       "enabled": false
     },
     "GoogleThat": {
-      "enabled": false
+      "enabled": true,
+      "hyperlink": false,
+      "embed": true,
+      "defaultEngine": "DuckDuckGo"
     },
     "GuildPickerDumper": {
       "enabled": false
@@ -902,16 +1011,13 @@
     "NoPushToTalk": {
       "enabled": false
     },
-    "NoRPC": {
-      "enabled": false
-    },
     "NoRoleHeaders": {
       "enabled": false
     },
     "NormalizeMessageLinks": {
       "enabled": false
     },
-    "NotificationTitle": {
+    "OpenInMpv": {
       "enabled": false
     },
     "OrbolayBridge": {
@@ -929,9 +1035,6 @@
     "PingNotifications": {
       "enabled": false
     },
-    "PlatformSpoofer": {
-      "enabled": false
-    },
     "PolishWording": {
       "enabled": false
     },
@@ -940,15 +1043,15 @@
     },
     "Questify": {
       "enabled": false,
-      "migrationVersion": 1
-    },
-    "QuickThemeSwitcher": {
-      "enabled": false
+      "migrationVersion": 2
     },
     "Quoter": {
       "enabled": true
     },
     "RandomVoice": {
+      "enabled": false
+    },
+    "ReactionTimestamps": {
       "enabled": false
     },
     "RecentDMSwitcher": {
@@ -976,6 +1079,9 @@
       "enabled": false
     },
     "ScheduledMessages": {
+      "enabled": false
+    },
+    "ScreenRecorder": {
       "enabled": false
     },
     "SearchFix": {
@@ -1015,9 +1121,6 @@
       "enabled": false
     },
     "Snowfall": {
-      "enabled": false
-    },
-    "Soggy": {
       "enabled": false
     },
     "SongLink": {
@@ -1116,6 +1219,9 @@
     "VoiceMessageTranscriber": {
       "enabled": false
     },
+    "VoiceMessagesInBackground": {
+      "enabled": false
+    },
     "VoiceRejoin": {
       "enabled": false
     },
@@ -1143,9 +1249,13 @@
     "ZipPreview": {
       "enabled": false
     },
+    "FlattenCopyServerInfo": {
+      "enabled": true
+    },
     "NoTrack": {
       "enabled": true,
-      "disableAnalytics": true
+      "disableAnalytics": true,
+      "allowBadgeTracking": true
     },
     "EquicordHelper": {
       "enabled": true,
@@ -1160,6 +1270,57 @@
       "hideVoiceIndicatorForMutedChannels": false,
       "noBulletPoints": false,
       "accountStandingButton": false
+    },
+    "AppleMusicRichPresence": {
+      "enabled": false
+    },
+    "AutoDNDWhilePlaying": {
+      "enabled": false
+    },
+    "CopyStickerLinks": {
+      "enabled": false
+    },
+    "ExpressionCloner": {
+      "enabled": true
+    },
+    "FixYoutubeEmbeds": {
+      "enabled": false
+    },
+    "FullUserInChatbox": {
+      "enabled": false
+    },
+    "NoSystemBadge": {
+      "enabled": false
+    },
+    "Summaries": {
+      "enabled": false
+    },
+    "TenorGifSearch": {
+      "enabled": false
+    },
+    "YoutubeAdblock": {
+      "enabled": false
+    },
+    "ClipsEnhancements": {
+      "enabled": false
+    },
+    "FavouriteAnything": {
+      "enabled": false
+    },
+    "NoRPC": {
+      "enabled": false
+    },
+    "NotificationTitle": {
+      "enabled": false
+    },
+    "PlatformSpoofer": {
+      "enabled": false
+    },
+    "QuickThemeSwitcher": {
+      "enabled": false
+    },
+    "Soggy": {
+      "enabled": false
     },
     "Settings": {
       "enabled": true,
@@ -1183,6 +1344,18 @@
     },
     "SupportHelper": {
       "enabled": true
+    },
+    "DisableDeepLinks": {
+      "enabled": true
+    },
+    "FixDiscordCss": {
+      "enabled": true
+    },
+    "VesktopPatches": {
+      "enabled": true
+    },
+    "WebContextMenus": {
+      "enabled": true
     }
   },
   "uiElements": {
@@ -1200,7 +1373,8 @@
     "authenticated": false,
     "url": "https://cloud.equicord.org/",
     "settingsSync": false,
-    "settingsSyncVersion": 1790779164097
+    "settingsSyncVersion": 1797269162223
   },
+  "winNativeTitleBar": false,
   "ignoreResetWarning": false
 }

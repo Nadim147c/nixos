@@ -74,6 +74,23 @@ in
         links = "~/.config/equibop/settings/quickCss.css";
       };
 
+      system.userActivationScripts.updateEquibopSettings = {
+        text = /* bash */ ''
+          target="$HOME/.config/equibop/settings/settings.json"
+          override=${./settings.json}
+
+          if [ -f "$target" ]; then
+            ${pkgs.coreutils}/bin/cp -f "$target" "$target.bak"
+            tmp=$(${pkgs.coreutils}/bin/mktemp)
+            ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$target" "$override" > "$tmp"
+            ${pkgs.coreutils}/bin/mv -f "$tmp" "$target"
+          else
+            ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
+            ${pkgs.coreutils}/bin/cp -f "$override" "$target"
+          fi
+        '';
+      };
+
       hj.xdg.mime-apps =
         lib.x.genMimes
           [ "${appId}.desktop" "discord.desktop" ]

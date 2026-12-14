@@ -32,4 +32,4 @@ update-flatpak:
     nu ./modules/features/flatpak/update.nu
 
 update-discord-settings:
-    jq . ~/.config/Equicord/settings/settings.json > ./modules/programs/discord/settings.json
+    jq . ~/.config/equibop/settings/settings.json > ./modules/programs/discord/settings.json
