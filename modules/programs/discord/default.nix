@@ -1,12 +1,9 @@
 {
   config,
-  self,
   lib,
   ...
 }:
 let
-  inherit (lib.meta) getExe;
-  inherit (lib.strings) escapeShellArg;
   inherit (lib.lists) singleton;
   inherit (config) username;
   appId = "org.equicord.equibop";
@@ -16,12 +13,8 @@ in
     {
       config,
       pkgs,
-      system,
       ...
     }:
-    let
-      inherit (self.packages.${system}) control;
-    in
     {
       services.flatpak = {
         packages = singleton appId;
@@ -46,22 +39,6 @@ in
         "d ${config.hj.xdg.config.directory}/equibop 0755 ${username} users -"
         "L+ /run/user/1000/discord-ipc-0 - - - - .flatpak/${appId}/xdg-run/discord-ipc-0"
       ];
-
-      hj.programs.hyprland = {
-        windowRules = singleton {
-          name = "discord workspace 3";
-          match.class = "^([Dd]iscord|[Ee]quibop|vesktop)$";
-          workspace = "3 silent";
-        };
-        programs = singleton {
-          keys = [
-            "SUPER"
-            "D"
-          ];
-          autostart = true;
-          exec = "${getExe control} --memory=800M --cpu=80% -- flatpak run ${escapeShellArg appId}";
-        };
-      };
 
       hj.xdg.config.files."rong/templates/discord.css.tmpl".source = pkgs.replaceVars ./theme.css {
         font = "Pixelify Sans";

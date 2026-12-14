@@ -236,6 +236,35 @@
         "type": "github"
       }
     },
+    "nixcord": {
+      "inputs": {
+        "home-manager": [],
+        "nix-darwin": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-ci": [
+          "unstable"
+        ],
+        "nixpkgs-packages": [
+          "unstable"
+        ],
+        "treefmt-nix": []
+      },
+      "locked": {
+        "lastModified": 1797242238,
+        "narHash": "sha256-QZnDcE6gKh1eaLk52cvRK71S4XfjnPV667nPViUwzU8=",
+        "owner": "4evy",
+        "repo": "nixcord",
+        "rev": "2e3390792a026d16ecd1200d34e09b8e5a91a392",
+        "type": "github"
+      },
+      "original": {
+        "owner": "4evy",
+        "repo": "nixcord",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": [
@@ -338,6 +367,7 @@
         "memify": "memify",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
+        "nixcord": "nixcord",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",

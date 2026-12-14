@@ -9,16 +9,17 @@ let
     |> map (x: (import x) inputs);
   config.allowUnfreePredicate =
     pkg:
-    builtins.elem (getName pkg) [
+    let
+      name = getName pkg;
+    in
+    (lib.hasPrefix "discord" name)
+    || (builtins.elem name [
       # keep-sorted start
-      "discord"
-      "discord-unwrapped"
       "mpv-cut"
       "steam"
       "steam-unwrapped"
       # keep-sorted end
-    ];
-
+    ]);
 in
 {
   perSystem =
