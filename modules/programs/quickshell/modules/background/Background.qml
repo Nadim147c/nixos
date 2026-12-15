@@ -3,12 +3,10 @@ pragma ComponentBehavior: Bound
 import qs.modules.common
 import qs.modules.widgets
 
-import QtMultimedia
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
 
 PanelWindow {
     id: root
@@ -26,23 +24,21 @@ PanelWindow {
 
     color: "transparent"
 
-    property bool filled: Hyprland.focusedWorkspace?.hasFullscreen || Hyprland.focusedWorkspace.toplevels.values.some(x => !x.lastIpcObject.floating)
-    Connections {
-        target: Hyprland
-        function onRawEvent(event) {
-            if (event.name === "changefloatingmode")
-                Hyprland.refreshToplevels();
-        }
-    }
-    property bool inverse: false
     property point cursorNormalized: Qt.point(0.5, 0.5)
     property real angle: Math.PI / 4
+
+    // Wallpaper being transitioned to, "" when idle
+    property string incomingPath: ""
+    property real progress: 0
+    property url transitionShader: "./edge.frag.qsb"
+
+    readonly property size decodeSize: Qt.size(screen.width * screen.devicePixelRatio, screen.height * screen.devicePixelRatio)
 
     property var effectPool: []
 
     function getNextEffect() {
         if (root.effectPool.length === 0) {
-            let effects = ["./slide.frag.qsb", "./pixel_rand.frag.qsb", "./diamon_sweep.frag.qsb", "./circle_expand.frag.qsb", "./circle_shrink.frag.qsb", "./hexagon_expand.frag.qsb", "./hexagon_shrink.frag.qsb", "./fade.frag.qsb"];
+            let effects = ["./pixel_rand.frag.qsb", "./diamon_sweep.frag.qsb", "./hexagon_expand.frag.qsb", "./edge.frag.qsb"];
             for (let i = effects.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [effects[i], effects[j]] = [effects[j], effects[i]];
@@ -53,27 +49,29 @@ PanelWindow {
     }
 
     function setWallpaper(path: string) {
-        root.inverse = !root.inverse;
-        effect.t = 0;
-        if (!path && anim.running)
+        console.log("set walllpaper", path);
+        if (!path || path === (root.incomingPath || wallpaperLayer.source)) {
+            console.log("ignored", path);
             return;
-
-        wallpaperFileView.setText(path);
-
-        if (!root.inverse) {
-            if (bottom.wallpaper !== path) {
-                bottom.wallpaper = path;
-            }
-        } else {
-            if (top.wallpaper !== path) {
-                top.wallpaper = path;
-            }
         }
 
-        // effect.fragmentShader = getNextEffect();
-        effect.fragmentShader = "./edge.frag.qsb";
+        // Interrupted mid-animation: the old target becomes the current wallpaper
+        const animating = anim.running;
+        anim.stop();
+        if (animating)
+            root.commit();
 
-        anim.restart();
+        root.incomingPath = ""; // drop a layer that is still loading
+        root.progress = 0;
+        root.transitionShader = root.getNextEffect();
+        root.incomingPath = path;
+    }
+
+    function commit() {
+        if (!root.incomingPath)
+            return;
+        wallpaperLayer.source = root.incomingPath;
+        root.incomingPath = "";
     }
 
     function setCursorPosition(x: real, y: real) {
@@ -104,105 +102,90 @@ PanelWindow {
         }
     }
 
-    Component.onCompleted: wallpaperFileView.reload()
-
-    SequentialAnimation {
+    NumberAnimation {
         id: anim
-        PauseAnimation {
-            duration: 100
-        }
-        NumberAnimation {
-            duration: 2000
-            easing.type: Easing.OutQuart
-            from: 0
-            to: 1
-            target: effect
-            property: "t"
-        }
-        PropertyAction {
-            target: effect
-            property: "t"
-            value: 1
-        }
-
-        onFinished: {
-            if (!root.inverse) {
-                top.wallpaper = "";
-            } else {
-                bottom.wallpaper = "";
-            }
-        }
-    }
-
-    Wallpaper {
-        id: bottom
-        name: "bottom"
-        paused: root.filled
-        visible: false
-    }
-
-    Wallpaper {
-        id: top
-        name: "top"
-        visible: false
-        paused: root.filled
-    }
-
-    ShaderEffectSource {
-        id: bottomTexture
-        sourceItem: bottom
-        hideSource: true
-        live: true
-    }
-
-    ShaderEffectSource {
-        id: topTexture
-        sourceItem: top
-        hideSource: true
-        live: true
+        target: root
+        property: "progress"
+        from: 0
+        to: 1
+        duration: 2000
+        easing.type: Easing.OutQuart
+        onFinished: root.commit()
     }
 
     Pixelate {
         anchors.fill: parent
         pixelSize: height / 480
         levels: 16
-
         color: Appearance.material.mySurface
-        ShaderEffect {
-            id: effect
+
+        Item {
             anchors.fill: parent
 
-            property variant fromSource: root.inverse ? bottomTexture : topTexture
-            property variant toSource: root.inverse ? topTexture : bottomTexture
-            property real t: 0.0
-            property point cursor: root.cursorNormalized
-            property real angle: root.angle
-            property point size: Qt.point(root.width, root.height)
-            property real aspect: root.width / root.height
+            // WallpaperLayer: always visible, holds the single buffer
+            WallpaperImage {
+                id: wallpaperLayer
+                anchors.fill: parent
+                sourceSize: root.decodeSize
+            }
 
-            fragmentShader: "./template.frag.qsb"
+            // TransitionLayer: only exists while changing wallpaper
+            Loader {
+                id: transitionLayer
+                anchors.fill: parent
+                active: root.incomingPath !== ""
+
+                sourceComponent: Item {
+                    WallpaperImage {
+                        id: incoming
+                        anchors.fill: parent
+                        visible: false
+                        asynchronous: true
+                        source: root.incomingPath
+                        sourceSize: root.decodeSize
+                        onStatusChanged: {
+                            if (status === Image.Ready) {
+                                wallpaperFileView.setText(root.incomingPath);
+                                anim.restart();
+                            } else if (status === Image.Error) {
+                                root.incomingPath = "";
+                            }
+                        }
+                    }
+
+                    ShaderEffectSource {
+                        id: fromTexture
+                        sourceItem: wallpaperLayer
+                        visible: false
+                    }
+
+                    ShaderEffectSource {
+                        id: toTexture
+                        sourceItem: incoming
+                        visible: false
+                    }
+
+                    ShaderEffect {
+                        anchors.fill: parent
+                        visible: incoming.status === Image.Ready
+
+                        property var fromSource: fromTexture
+                        property var toSource: toTexture
+                        property real t: root.progress
+                        property point cursor: root.cursorNormalized
+                        property real angle: root.angle
+                        property point size: Qt.point(root.width, root.height)
+                        property real aspect: root.width / root.height
+
+                        fragmentShader: root.transitionShader
+                    }
+                }
+            }
         }
     }
 
-    component Wallpaper: Loader {
-        id: loader
-        property string wallpaper: ""
-        property string name: ""
-        required property bool paused
-
-        anchors.fill: parent
-        active: wallpaper !== ""
-        onActiveChanged: !active && console.log(`Wallpaper ${name} has been unloaded`)
-
-        sourceComponent: Video {
-            anchors.fill: parent
-            source: loader.wallpaper ? `file://${loader.wallpaper}` : ""
-            property bool isPaused: loader.paused
-            onIsPausedChanged: isPaused ? pause() : play()
-            autoPlay: true
-            muted: true
-            loops: -1
-            fillMode: VideoOutput.PreserveAspectCrop
-        }
+    component WallpaperImage: Image {
+        fillMode: Image.PreserveAspectCrop
+        autoTransform: true
     }
 }

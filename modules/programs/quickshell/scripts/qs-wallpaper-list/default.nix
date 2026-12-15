@@ -1,17 +1,12 @@
-{ self, ... }:
-let
-  name = "qs-wallpaper-list";
-in
 {
-  scripts."${name}" = {
-    inherit name;
-    script =
-      pkgs:
-
-      pkgs.writeNuApplication {
-        inherit name;
-        runtimeInputs = [ self.packages.${pkgs.stdenv.hostPlatform.system}.xdg-base-dir ];
-        source = ./qs-wallpaper-list.nu;
+  perSystem = { pkgs, self', ... }: {
+    packages.qs-wallpaper-list = pkgs.writeNuApplication {
+      name = "qs-wallpaper-list";
+      runtimeInputs = builtins.attrValues {
+        inherit (self'.packages) xdg-base-dir;
+        inherit (pkgs) imagemagick;
       };
+      source = ./qs-wallpaper-list.nu;
+    };
   };
 }

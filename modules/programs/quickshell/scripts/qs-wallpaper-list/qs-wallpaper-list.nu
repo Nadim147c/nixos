@@ -1,39 +1,33 @@
-let wallpaper_dir: string = xdg-base-dir user-videos | path join "wallpapers"
+let wallpaper_dir: string = xdg-base-dir user-pictures | path join "wallpapers"
 let rong_cache: string = xdg-base-dir cache-file "rong"
 let quickshell_cache: string = xdg-base-dir cache-file "quickshell" | path join "wallpapers"
 
+mkdir $wallpaper_dir $quickshell_cache
+
 let format = {|filename|
-  let realpath = $filename | path expand
-  let hash: string = $realpath | hash md5
+  # rong hashes the absolute path without resolving symlinks
+  let hash: string = $filename | hash md5
+  let preview: string = $quickshell_cache | path join $"($hash).jpg"
+  let quantized: string = $rong_cache | path join $"($hash).json"
 
-  let cached_preview: string = $quickshell_cache | path join $"($hash).jpg" | path expand
-  # requires rong --preview-format jpg
-  let rong_preview = $rong_cache | path join $"($hash).jpg" | path expand
-  let quantized = $rong_cache | path join $"($hash).json" | path expand
-
-  let final_cached_preview = if ($cached_preview | path exists) {
-    $cached_preview
-  } else if ($rong_preview | path exists) {
-    $rong_preview
-  } else {
-    null
+  if not ($preview | path exists) {
+    let result = ^magick $"($filename)[0]" -auto-orient -thumbnail x120 $preview | complete
+    if $result.exit_code != 0 { return null }
   }
 
-  if ($cached_preview == null) {
-    return
+  # no cache until rong has processed this wallpaper once
+  let color: string = try {
+    open $quantized | get celebi | transpose color count | sort-by count --reverse | get 0.color
+  } catch {
+    "#222222"
   }
 
-  let color = open $quantized | get celebi | transpose | rename color count | sort-by count -r | first | get color | default "#222222"
-  return {
-    filename: $realpath
-    preview: $cached_preview
-    color: $color
-  }
+  print ({filename: $filename preview: $preview color: $color} | to json --raw)
 }
 
-ls --all $wallpaper_dir
-| where  type == file
+ls $wallpaper_dir
+| where  type in [file symlink] and name =~ '(?i)\.(png|jpe?g|webp)$'
 | sort-by modified --reverse
 | get name
 | each $format
-| to json --raw
+| ignore

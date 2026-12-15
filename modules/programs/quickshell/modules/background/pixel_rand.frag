@@ -7,7 +7,6 @@ layout(std140, binding = 0) uniform buf {
     mat4 qt_Matrix;
     float qt_Opacity;
     float t;
-    bool inversed;
     float angle;
     vec2 size;
     float aspect;

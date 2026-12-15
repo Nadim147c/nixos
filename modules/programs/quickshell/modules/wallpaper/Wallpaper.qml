@@ -35,20 +35,24 @@ PanelWindow {
     Process {
         id: wallpaperFinder
         running: true
-        command: ["qs-wallpaper-list"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const wallpapers = JSON.parse(text);
-                const qtWallpapers = [];
-                for (const wallpaper of wallpapers) {
-                    const obj = wallpaperData.createObject(root, {
-                        preview: wallpaper.preview || "",
-                        filename: wallpaper.filename || "",
-                        color: wallpaper.color || "white"
-                    });
-                    qtWallpapers.push(obj);
+        onRunningChanged: {
+            if (running) {
+                for (let i = 0; i < root.wallpapers.length; i++) {
+                    root.wallpapers[i].destory();
                 }
-                root.wallpapers = qtWallpapers;
+                root.wallpapers = [];
+            }
+        }
+        command: ["qs-wallpaper-list"]
+        stdout: SplitParser {
+            onRead: text => {
+                const wallpaper = JSON.parse(text);
+                const obj = wallpaperData.createObject(root, {
+                    preview: wallpaper.preview || "",
+                    filename: wallpaper.filename || "",
+                    color: wallpaper.color || "white"
+                });
+                root.wallpapers.push(obj);
             }
         }
     }
