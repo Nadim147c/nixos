@@ -122,7 +122,7 @@ in
           material = {
             contrast = 0.0;
             platform = "phone";
-            variant = "content";
+            variant = "tonal_spot";
             version = "2025";
             custom = {
               blend = 0.5;
