@@ -30,51 +30,50 @@
 
       hj.programs.nixcord = {
         enable = true;
-        discord.enable = false;
+        discord.electron.enable = false;
         discord.phoenix = {
           enable = true;
-          sunbird = {
-            enable = true;
-            config.plugins =
-              lib.recursiveUpdate
-                (makeEnabledAttrs [
-                  # keep-sorted start
-                  "always-expand-roles"
-                  "bigger-stream-preview"
-                  "blur-nsfw"
-                  "call-timer"
-                  "clear-urls"
-                  "collapse-channels"
-                  "emoji-spam"
-                  "fakenitro"
-                  "favorite-anything"
-                  "fix-embeds"
-                  "font-changer"
-                  "game-activity-toggle"
-                  "gif-paste"
-                  "member-count"
-                  "more-quick-reactions"
-                  "native-titlebar"
-                  "no-ads"
-                  "no-reply-mention"
-                  "no-telemetry"
-                  "platform-indicators"
-                  "quick-delete"
-                  "read-all"
-                  "relationship-notifier"
-                  "silent-typing"
-                  "spoiler-mode"
-                  "spotify-tweaks"
-                  "valid-user"
-                  # keep-sorted end
-                ])
-                {
-                  fakenitro = {
-                    renderOwnMessages = true;
-                  };
-                };
-          };
+          clientMod = "sunbird";
         };
+        config.plugins.sunbird =
+          lib.recursiveUpdate
+            (makeEnabledAttrs [
+              # keep-sorted start
+              "always-expand-roles"
+              "bigger-stream-preview"
+              "blur-nsfw"
+              "call-timer"
+              "clear-urls"
+              "collapse-channels"
+              "desktop-themes"
+              "emoji-spam"
+              "fakenitro"
+              "favorite-anything"
+              "fix-embeds"
+              "font-changer"
+              "game-activity-toggle"
+              "gif-paste"
+              "member-count"
+              "more-quick-reactions"
+              "native-titlebar"
+              "no-ads"
+              "no-reply-mention"
+              "no-telemetry"
+              "platform-indicators"
+              "quick-delete"
+              "read-all"
+              "relationship-notifier"
+              "shader-background"
+              "silent-typing"
+              "spotify-tweaks"
+              "valid-user"
+              # keep-sorted end
+            ])
+            {
+              fakenitro = {
+                renderOwnMessages = true;
+              };
+            };
       };
 
       programs.rong.settings.themes = lib.singleton {
