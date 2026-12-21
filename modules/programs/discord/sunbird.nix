@@ -24,7 +24,7 @@
             "D"
           ];
           autostart = true;
-          exec = "${lib.getExe self'.packages.control} --memory=800M --cpu=80% ${lib.getExe config.hj.programs.nixcord.finalPackage.phoenix}";
+          exec = "${lib.getExe self'.packages.control} --memory=800M --cpu=180% ${lib.getExe config.hj.programs.nixcord.finalPackage.phoenix}";
         };
       };
 
@@ -63,7 +63,6 @@
               "quick-delete"
               "read-all"
               "relationship-notifier"
-              "shader-background"
               "silent-typing"
               "spotify-tweaks"
               "valid-user"
