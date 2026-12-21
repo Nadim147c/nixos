@@ -30,11 +30,11 @@ RetroButton {
                 font.pixelSize: Appearance.font.pixelSize.large
             }
             Item {
-                implicitWidth: 85
+                implicitWidth: 130
                 Layout.fillHeight: true
                 StyledText {
                     anchors.fill: parent
-                    text: Qt.formatDateTime(clockData.date, "hh:mm:ss AP")
+                    text: Qt.formatDateTime(clockData.date, "HH:mm, ddd, dd MMM")
                     horizontalAlignment: Text.AlignRight
                     fontSizeMode: Text.Fit
                     color: Appearance.material.myOnSecondaryContainer
