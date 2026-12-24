@@ -16,6 +16,43 @@ in
       createScripts = scripts: genAttrs' scripts (script: nameValuePair script.pname { path = script; });
       bin = singleton pkgs.yt-dlp;
       paths = makeBinPath bin;
+      makeShaders = lib.concatMapStringsSep ":" (name: "${pkgs.anime4k}/${name}");
+      anime4kPresets = {
+        mode1 = makeShaders [
+          "Anime4K_Clamp_Highlights.glsl"
+          "Anime4K_Upscale_DTD_x2.glsl"
+        ];
+        mode2 = makeShaders [
+          "Anime4K_Clamp_Highlights.glsl"
+          "Anime4K_Upscale_DoG_x2.glsl"
+          "Anime4K_Thin_Fast.glsl"
+          "Anime4K_Darken_Fast.glsl"
+        ];
+        mode3 = makeShaders [
+          "Anime4K_Clamp_Highlights.glsl"
+          "Anime4K_Restore_CNN_M.glsl"
+          "Anime4K_Upscale_CNN_x2_M.glsl"
+          "Anime4K_AutoDownscalePre_x2.glsl"
+          "Anime4K_AutoDownscalePre_x4.glsl"
+          "Anime4K_Upscale_CNN_x2_S.glsl"
+        ];
+        mode4 = makeShaders [
+          "Anime4K_Clamp_Highlights.glsl"
+          "Anime4K_Restore_CNN_L.glsl"
+          "Anime4K_Upscale_CNN_x2_L.glsl"
+          "Anime4K_AutoDownscalePre_x2.glsl"
+          "Anime4K_AutoDownscalePre_x4.glsl"
+          "Anime4K_Upscale_CNN_x2_M.glsl"
+        ];
+        mode5 = makeShaders [
+          "Anime4K_Clamp_Highlights.glsl"
+          "Anime4K_Restore_CNN_VL.glsl"
+          "Anime4K_Upscale_CNN_x2_VL.glsl"
+          "Anime4K_AutoDownscalePre_x2.glsl"
+          "Anime4K_AutoDownscalePre_x4.glsl"
+          "Anime4K_Upscale_CNN_x2_M.glsl"
+        ];
+      };
     in
     {
       packages.mpv = inputs.wrappers.wrappers.mpv.wrap {
@@ -76,6 +113,12 @@ in
           KP_MULTIPLY   set speed 1
           KP_SUBTRACT   add speed +0.1
           n             cycle-values af "lavfi=[dynaudnorm=f=75:g=25:p=0.55]" "lavfi=[dynaudnorm=f=50:g=31:p=0.95:m=10.0]" ""
+          CTRL+0        no-osd change-list glsl-shaders clr ""; show-text "GLSL shaders cleared"
+          CTRL+1        no-osd change-list glsl-shaders set "${anime4kPresets.mode1}"; show-text "Anime4K: 1 (Lightest)"
+          CTRL+2        no-osd change-list glsl-shaders set "${anime4kPresets.mode2}"; show-text "Anime4K: 2 (Fast)"
+          CTRL+3        no-osd change-list glsl-shaders set "${anime4kPresets.mode3}"; show-text "Anime4K: 3 (Medium)"
+          CTRL+4        no-osd change-list glsl-shaders set "${anime4kPresets.mode4}"; show-text "Anime4K: 4 (High)"
+          CTRL+5        no-osd change-list glsl-shaders set "${anime4kPresets.mode5}"; show-text "Anime4K: 5 (Ultra / VL)"
         '';
       };
     };
