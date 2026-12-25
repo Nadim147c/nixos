@@ -52,6 +52,7 @@
                 dix diff "$current_drv" "$new_drv"
 
                 sudo "$new_drv/bin/switch-to-configuration" switch
+                sudo "$new_drv/bin/switch-to-configuration" boot
                 sudo nix-env -p /nix/var/nix/profiles/system --set "$new_drv"
               fi
             '';
