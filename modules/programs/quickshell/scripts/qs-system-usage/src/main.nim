@@ -378,7 +378,7 @@ proc main() =
     echo $jsonObj
     flushFile(stdout)
 
-    sleep(250)
+    sleep(1000)
 
 when isMainModule:
   main()
