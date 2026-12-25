@@ -40,9 +40,6 @@ PanelWindow {
             spacing: Appearance.space.medium
 
             BarWorkspaces {}
-            BarCava {
-                visible: !Toggle.gamemode
-            }
             BarLyrics {}
             BarNetwork {}
             BarVolume {}

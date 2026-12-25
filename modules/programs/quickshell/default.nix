@@ -28,7 +28,7 @@ in
       buildInputs = attrValues {
         inherit (pkgs.kdePackages) qt5compat qtdeclarative;
         inherit (pkgs.qt6) qtimageformats qtmultimedia qtsvg;
-        inherit (self'.packages) qt-m3shapes qt-oklab qt-cava;
+        inherit (self'.packages) qt-m3shapes qt-oklab;
       };
 
       quickshellScripts = self'.packages |> filterAttrs (name: _: hasPrefix "qs-" name) |> attrValues;
