@@ -38,7 +38,7 @@
         config.plugins.sunbird =
           lib.recursiveUpdate
             (makeEnabledAttrs [
-              # keep-sorted start
+              # keep-sorted start remove_duplicates=yes
               "always-expand-roles"
               "bigger-stream-preview"
               "blur-nsfw"
@@ -48,11 +48,13 @@
               "desktop-themes"
               "emoji-spam"
               "fakenitro"
-              "favorite-anything"
               "fix-embeds"
               "font-changer"
               "game-activity-toggle"
               "gif-paste"
+              "gif-provider-switcher"
+              "global-badges"
+              "hide-composer-buttons"
               "member-count"
               "more-quick-reactions"
               "native-titlebar"
