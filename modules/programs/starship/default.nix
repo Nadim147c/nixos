@@ -17,10 +17,10 @@ in
         add_newline = false;
 
         format = /* bash */ ''
-          $os$hostname$directory( [\[](red bold)$git_branch$hg_branch([:](green)$git_state$git_status)[\]](red bold))$nix_shell$status
+          $os$hostname$directory( [\[](red bold)$git_branch$hg_branch([:](green)$git_state$git_status)[\]](red bold))$nix_shell( $status)
           ([\[](bold)$shell[\]](bold) )($character)'';
 
-        # keep-sorted start block=yes
+        # keep-sorted start newline_separated=yes block=yes
         character = {
           success_symbol = "[󰁔](green bold)";
           error_symbol = "[󰁔](red bold)";
@@ -29,7 +29,9 @@ in
           vimcmd_replace_symbol = "[/](yellow bold)";
           vimcmd_visual_symbol = "[|](green bold)";
         };
+
         continuation_prompt = "[  => ](green bold)";
+
         directory = {
           format = " [$path]($style)[$read_only]($read_only_style)";
           read_only_style = "red";
@@ -40,12 +42,15 @@ in
           truncate_to_repo = false;
           truncation_symbol = "…/";
         };
+
         git_branch = {
           format = "[$symbol$branch(:$remote_branch)]($style)";
           symbol = "";
           style = "red";
         };
+
         git_state.format = "([$state\\(($progress_current/$progress_total)\\)]($style))";
+
         git_status = {
           format = "($conflicted$staged$modified$deleted$renamed$untracked$stashed)($ahead_behind)";
           conflicted = "[ !$count! ](red bold)";
@@ -59,18 +64,22 @@ in
           renamed = "[>$count](green bold)";
           deleted = "[-$count](red bold)";
         };
+
         hg_branch = {
           format = "[ $symbol$branch ]($style)";
           symbol = " ";
         };
+
         hostname = {
           format = "[\\($hostname\\)]($style) ";
           style = "yellow";
         };
+
         nix_shell = {
           disabled = false;
           format = "[ $name](bold blue)";
         };
+
         os = {
           format = "$symbol";
           disabled = false;
@@ -81,6 +90,7 @@ in
             Windows = "[ ](#0078D4)";
           };
         };
+
         shell = {
           format = "$indicator";
           fish_indicator = "[fish](#4EAD4E)";
@@ -92,10 +102,26 @@ in
           unknown_indicator = "shell?";
           disabled = false;
         };
-        status = {
-          format = " ([\\[](yellow bold)[$status]($style)[\\]](yellow bold))";
-          disabled = false;
-        };
+
+        status =
+          let
+            escape = lib.splitString "" "()[]{}$" |> lib.filter (x: x != "") |> lib.escape;
+          in
+          {
+            disabled = false;
+            format = "[$symbol]($style)";
+            map_symbol = true;
+            symbol = escape "( T_T)";
+            success_symbol = escape "(*'-')";
+            not_executable_symbol = escape "( T_T)";
+            not_found_symbol = escape "( >_<)";
+            sigint_symbol = escape "( o_o)";
+            signal_symbol = escape "( x_x)";
+            style = "bold red";
+            success_style = "bold green";
+            failure_style = "bold red";
+          };
+
         sudo = {
           format = "[$symbol]($style)";
           style = "bold yellow";
