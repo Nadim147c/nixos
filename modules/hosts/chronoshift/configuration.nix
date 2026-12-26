@@ -50,5 +50,46 @@ in
         LIBVA_DRIVER_NAME = "iHD";
         QT_MEDIA_BACKEND = "ffmpeg";
       };
+
+      services.jellyfin = {
+        forceEncodingConfig = true;
+
+        hardwareAcceleration = {
+          enable = true;
+          type = "vaapi";
+          device = "/dev/dri/renderD128";
+        };
+
+        transcoding = {
+          enableHardwareEncoding = true;
+          enableIntelLowPowerEncoding = true;
+
+          hardwareDecodingCodecs = {
+            h264 = true;
+            hevc = true;
+            hevc10bit = false;
+            hevcRExt10bit = false;
+            hevcRExt12bit = false;
+            mpeg2 = true;
+            vc1 = true;
+            vp8 = true;
+            vp9 = false;
+            av1 = false;
+          };
+
+          hardwareEncodingCodecs = {
+            hevc = false;
+            av1 = false;
+          };
+        };
+      };
+
+      systemd.services.jellyfin = {
+        environment.LIBVA_DRIVER_NAME = "iHD";
+        serviceConfig.SupplementaryGroups = [
+          "video"
+          "render"
+        ];
+      };
     };
 }

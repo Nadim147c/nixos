@@ -1,8 +1,5 @@
 { config, lib, ... }:
 let
-  inherit (lib.lists) singleton;
-  inherit (lib.meta) getExe';
-  inherit (lib.modules) mkForce;
   inherit (config) username;
 in
 {
@@ -15,7 +12,7 @@ in
           name = "qbittorrent-nox";
           desktopName = "qBittorrent";
           genericName = "Downloader";
-          exec = "${getExe' pkgs.xdg-utils "xdg-open"} http://127.0.0.1:${toString config.services.qbittorrent.webuiPort}";
+          exec = "${lib.getExe' pkgs.xdg-utils "xdg-open"} http://127.0.0.1:${toString config.services.qbittorrent.webuiPort}";
           terminal = false;
           categories = [
             "Network"
@@ -27,13 +24,12 @@ in
       ];
 
       systemd.services.qbittorrent.serviceConfig = {
-        ProtectHome = mkForce "tmpfs";
-        BindPaths = singleton config.xdg-dirs.torrents; # read-write
+        ProtectHome = lib.mkForce "tmpfs";
+        BindPaths = lib.singleton config.xdg-dirs.torrents; # read-write
       };
 
       systemd.tmpfiles.rules =
         [
-          "qbittorrent-incomplete"
           "torrent-files"
           "downloads"
         ]
@@ -47,8 +43,7 @@ in
         serverConfig = {
           LegalNotice.Accepted = true;
           BitTorrent.Session = {
-            TempPathEnabled = true;
-            TempPath = "${config.xdg-dirs.torrents}/qbittorrent-incomplete";
+            TempPathEnabled = false;
             TorrentExportDirectory = "${config.xdg-dirs.torrents}/torrent-files";
           };
           Preferences = {

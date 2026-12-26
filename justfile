@@ -17,7 +17,7 @@ check:
     nix flake check
 
 fmt:
-    nix fmt
+    iets nix fmt
 
 loop:
     while true; do just build; done

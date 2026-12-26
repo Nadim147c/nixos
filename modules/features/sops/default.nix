@@ -40,6 +40,7 @@ in
           password = {
             neededForUsers = true;
           };
+          arr = { };
           slskd = { };
           navidrome = { };
           "discord_client_id" = user;
