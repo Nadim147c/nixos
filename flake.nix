@@ -45,6 +45,10 @@
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-utils.url = "github:numtide/flake-utils";
+    helium = {
+      url = "github:amaanq/helium-flake";
+      inputs.nixpkgs.follows = "unstable";
+    };
     hjem = {
       url = "https://flakehub.com/f/feel-co/hjem/0.*";
       inputs.nixpkgs.follows = "nixpkgs";

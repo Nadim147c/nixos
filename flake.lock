@@ -106,6 +106,26 @@
         "type": "github"
       }
     },
+    "helium": {
+      "inputs": {
+        "nixpkgs": [
+          "unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798341015,
+        "narHash": "sha256-9krFGLXG8D2QWsleYpwqrFIOB4uJu9hKe4lSgP23agg=",
+        "owner": "amaanq",
+        "repo": "helium-flake",
+        "rev": "82482844392e3732b37a7c01461c106ecda2898e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "amaanq",
+        "repo": "helium-flake",
+        "type": "github"
+      }
+    },
     "hjem": {
       "inputs": {
         "nixpkgs": [
@@ -361,6 +381,7 @@
         "elephant": "elephant",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
+        "helium": "helium",
         "hjem": "hjem",
         "iets": "iets",
         "import-tree": "import-tree",
