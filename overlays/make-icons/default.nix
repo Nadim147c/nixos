@@ -12,14 +12,35 @@ inputs: final: prev: {
         for size in "''${sizes[@]}"; do
           dir="$out/share/icons/hicolor/''${size}x''${size}/apps"
           mkdir -p "$dir"
-          magick "$src[0]" -background none -flatten -resize "''${size}x''${size}" "$dir/${name}.png"
+          magick "$src[0]" \
+            -background none \
+            -alpha on \
+            -resize "''${size}x''${size}" \
+            -gravity center \
+            -extent "''${size}x''${size}" \
+            "PNG32:$dir/${name}.png"
         done
 
         mkdir -p "$out/share/icons/hicolor/scalable/apps"
-        magick "$src[0]" "$out/share/icons/hicolor/scalable/apps/${name}.svg" 2>/dev/null || true
+        case "$src" in
+          *.svg)
+            cp "$src" "$out/share/icons/hicolor/scalable/apps/${name}.svg"
+            ;;
+        esac
 
         mkdir -p "$out/share/pixmaps"
-        magick "$src[0]" -background none -flatten -resize 256x256 "$out/share/pixmaps/${name}.png"
-        magick "$src[0]" -resize 256x256 "$out/share/pixmaps/${name}.ico"
+        magick "$src[0]" \
+          -background none \
+          -alpha on \
+          -resize 256x256 \
+          -gravity center \
+          -extent 256x256 \
+          "PNG32:$out/share/pixmaps/${name}.png"
+
+        magick "$src[0]" \
+          -background none \
+          -alpha on \
+          -resize 256x256 \
+          "$out/share/pixmaps/${name}.ico"
       '';
 }
