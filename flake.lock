@@ -356,6 +356,25 @@
         "type": "github"
       }
     },
+    "rclone-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798447989,
+        "narHash": "sha256-WADbLtggG99XE5/R0FLZL2nkxxBIZKzvCzFbiN/uoAk=",
+        "rev": "5e499fb4a8284f04125be4127707b971b7f4ff77",
+        "revCount": 6,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/Nadim147c/rclone.nix/0.1.6%2Brev-5e499fb4a8284f04125be4127707b971b7f4ff77/01a2bbdb-2639-7ce0-a483-6d78dd862ccf/source.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://flakehub.com/f/Nadim147c/rclone.nix/%2A"
+      }
+    },
     "rong": {
       "inputs": {
         "nixpkgs": [
@@ -392,6 +411,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
+        "rclone-nix": "rclone-nix",
         "rong": "rong",
         "sops-nix": "sops-nix",
         "topiary-nushell": "topiary-nushell",
