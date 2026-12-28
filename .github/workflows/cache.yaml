@@ -31,9 +31,8 @@ jobs:
       - name: Configure Cachix cache (pull + push)
         uses: cachix/cachix-action@v17
         with:
-          name: cachemeral
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          pushFilter: "(-source$|\\.drv$)"
+          pushFilter: "(-source$|-go-modules$|\\.drv$)"
 
       - name: Update flake inputs
         if: inputs.update_flake
