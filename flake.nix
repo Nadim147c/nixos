@@ -1,38 +1,24 @@
 {
-  nixConfig = {
-    # keep-sorted start block=yes
-    builders-use-substitutes = true;
-    eval-cache = true;
-    experimental-features = [
-      "nix-command"
-      "cgroups"
-      "flakes"
-      "pipe-operators"
-    ];
-    flake-registry = "";
-    http-connections = 50;
-    show-trace = true;
-    substituters = [
-      "https://cache.nixos.org"
-      "https://nvf.cachix.org"
-      "https://cache.numtide.com"
-    ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    ];
-    trusted-users = [
-      "root"
-      "@build"
-      "@wheel"
-      "@admin"
-    ];
-    use-cgroups = true;
-    use-xdg-base-directories = true;
-    warn-dirty = false;
-    # keep-sorted end
-  };
+  # nixConfig = {
+  # keep-sorted start block=yes
+  # experimental-features = [
+  #   "nix-command"
+  #   "cgroups"
+  #   "flakes"
+  #   "pipe-operators"
+  # ];
+  # substituters = [
+  #   "https://cache.nixos.org"
+  #   "https://nvf.cachix.org"
+  #   "https://cache.numtide.com"
+  # ];
+  # trusted-public-keys = [
+  #   "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+  #   "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
+  #   "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+  # ];
+  # keep-sorted end
+  # };
   inputs = {
     # keep-sorted start block=yes
     discord-voice-rpc = {
