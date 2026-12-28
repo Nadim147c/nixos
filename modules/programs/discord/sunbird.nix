@@ -5,7 +5,9 @@
 }:
 {
   perSystem = { inputs', ... }: {
-    packages.sunbird = inputs'.nixcord.packages.sunbird;
+    packages.discord = inputs'.nixcord.packages.discord-phoenix.override {
+      inherit (inputs'.nixcord.packages) sunbird;
+    };
   };
 
   flake.tree.nixos.gui.discord-phoenix =
