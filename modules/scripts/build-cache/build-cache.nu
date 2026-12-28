@@ -3,7 +3,7 @@ def main [] {
     | ignore --stderr
     | from json
     | columns
-    | where  {|it| $it !~ "impure|neovim|dseg_v046|electroharmonix|google-fonts|pixelarticons" }
+    | where  {|it| $it !~ "impure" }
 
   print $packages
 

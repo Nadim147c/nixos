@@ -4,6 +4,10 @@
   ...
 }:
 {
+  perSystem = { inputs', ... }: {
+    packages.sunbird = inputs'.nixcord.packages.sunbird;
+  };
+
   flake.tree.nixos.gui.discord-phoenix =
     { config, self', ... }:
     let
