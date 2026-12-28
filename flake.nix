@@ -57,10 +57,6 @@
       url = "github:numtide/iets";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rclone-nix = {
-      url = "https://flakehub.com/f/Nadim147c/rclone.nix/*";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     import-tree.url = "github:vic/import-tree";
     memify = {
       url = "github:zedxihan/memify";
@@ -91,6 +87,10 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
     nvf = {
       url = "github:notashelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rclone-nix = {
+      url = "https://flakehub.com/f/Nadim147c/rclone.nix/*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rong = {

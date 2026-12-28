@@ -22,6 +22,7 @@ in
         "stylua"
         "taplo"
         "keep-sorted"
+        "actionlint"
       ];
 
       settings = {
