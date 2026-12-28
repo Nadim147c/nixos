@@ -21,8 +21,5 @@ def main [] {
 
   print ($to_build | select pkg drvs)
 
-  for row in $to_build {
-    print $"Building ($row.attr)"
-    iets build $row.attr
-  }
+  nix build ...$to_build.attr
 }
