@@ -1,32 +1,32 @@
 {
   "sonora": {
     "x86_64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.53.0/sonora-v0.53.0-x86_64.flatpak",
-      "sha256": "sha256-tWWRMfl/04qkzOcDbng5cfd0QfCMVImpiA/Du2KUA4g="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-x86_64.flatpak",
+      "sha256": "sha256-V8D5uzOluK/bfbfa3un2UdYj7S1TjegaEAIrySyPoI0="
     },
     "aarch64-linux": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.53.0/sonora-v0.53.0-aarch64.flatpak",
-      "sha256": "sha256-5nZcew1Ewt34LlkYPQzSRz70haNb8IlN3ZOv5GEWHt8="
+      "url": "https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-aarch64.flatpak",
+      "sha256": "sha256-r0G65LUqMw4ioFTnOHv4PfcEJvChURgjWHZLxoRwu7k="
     }
   },
   "photocraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.flatpak",
-      "sha256": "sha256-ZkpD/1r1rguJdk+n2U5nULEpcJAZRvvP4TFTGZj1GY0="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.flatpak",
+      "sha256": "sha256-VdhNBHASboMLyuTtX6g7/suGSlez3YBu7audZ+QcAM4="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.flatpak",
-      "sha256": "sha256-gfk7n1dIU0zv/7WUbl8CtpQ7dlHjYij7WasNQQiv0/0="
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-aarch64.flatpak",
+      "sha256": "sha256-c1MGXMcTS5NsOgfMuMwWCB5LB+oMhJdpOx6ahBf30aQ="
     }
   },
   "effectcraft": {
     "x86_64-linux": {
-      "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.flatpak",
-      "sha256": "sha256-kGSemSsGTLXAZ4VdrMsZ86PYMuOkM1v0NEHPrjDjDnA="
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.flatpak",
+      "sha256": "sha256-C7WWPeOF8sFWnDU6i5tTYKTuk1p8nkzg50hBM4J6OS0="
     },
     "aarch64-linux": {
-      "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-aarch64.flatpak",
-      "sha256": "sha256-/zKHBueA+O1aPojutO/QeQ9AK5IigDJ5gbmENFwsS2Y="
+      "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-aarch64.flatpak",
+      "sha256": "sha256-QLrciX/EDwVuYO0vZDcRynQeu52vCOCGo+7i+vjVGek="
     }
   },
   "filmcraft": {
