@@ -31,6 +31,11 @@
       url = "github:Nadim147c/elephant";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    fast-nix-gc = {
+      url = "github:Mic92/fast-nix-gc";
+      inputs.nixpkgs.follows = "unstable";
+      inputs.nix-darwin.follows = "";
+    };
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-utils.url = "github:numtide/flake-utils";
     helium = {
