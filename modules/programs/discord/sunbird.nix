@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   ...
 }:
@@ -11,12 +10,9 @@
   };
 
   flake.tree.nixos.gui.discord-phoenix =
-    { config, self', ... }:
-    let
-      makeEnabledAttrs = list: lib.genAttrs list (lib.const { enable = true; });
-    in
+    { self', ... }:
     {
-      hjem.extraModules = [ inputs.nixcord.hjemModules.nixcord ];
+      packages = lib.singleton self'.packages.discord;
 
       hj.programs.hyprland = {
         windowRules = lib.singleton {
@@ -30,59 +26,8 @@
             "D"
           ];
           autostart = true;
-          exec = "${lib.getExe self'.packages.control} --memory=800M --cpu=180% ${lib.getExe config.hj.programs.nixcord.finalPackage.phoenix}";
+          exec = "${lib.getExe self'.packages.control} --memory=800M --cpu=180% ${lib.getExe self'.packages.discord}";
         };
-      };
-
-      hj.programs.nixcord = {
-        enable = true;
-        discord.electron.enable = false;
-        discord.phoenix = {
-          enable = true;
-          clientMod = "sunbird";
-        };
-        config.plugins.sunbird =
-          lib.recursiveUpdate
-            (makeEnabledAttrs [
-              # keep-sorted start remove_duplicates=yes
-              "always-expand-roles"
-              "bigger-stream-preview"
-              "blur-nsfw"
-              "call-timer"
-              "clear-urls"
-              "collapse-channels"
-              "desktop-themes"
-              "emoji-spam"
-              "fakenitro"
-              "fix-embeds"
-              "font-changer"
-              "game-activity-toggle"
-              "gif-paste"
-              "gif-provider-switcher"
-              "global-badges"
-              "hide-composer-buttons"
-              "member-count"
-              "more-quick-reactions"
-              "native-titlebar"
-              "new-guild-settings"
-              "no-ads"
-              "no-reply-mention"
-              "no-telemetry"
-              "platform-indicators"
-              "quick-delete"
-              "read-all"
-              "relationship-notifier"
-              "server-details"
-              "silent-typing"
-              "spotify-tweaks"
-              "valid-user"
-              # keep-sorted end
-            ])
-            {
-              fakenitro = {
-                renderOwnMessages = true;
-              };
-            };
       };
 
       programs.rong.settings.themes = lib.singleton {
