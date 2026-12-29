@@ -1,7 +1,3 @@
-{ lib, ... }:
-let
-  inherit (lib.generators) mkLuaInline;
-in
 {
   flake.modules.neovim.base = { pkgs, ... }: {
     vim = {
@@ -11,7 +7,11 @@ in
       theme = {
         enable = true;
         transparent = true;
-        name = "tokyonight";
+        default = "tokyonight";
+        themes.tokyonight = {
+          enable = true;
+          setupOpts.transparent = true;
+        };
         style = "moon";
       };
 
