@@ -1,4 +1,3 @@
-{ lib, ... }:
 {
   flake.tree.nixos.base.nix = {
     nix.settings = {
@@ -18,13 +17,15 @@
       warn-dirty = false;
       substituters = [
         "https://cache.nixos.org"
-        "https://nvf.cachix.org"
         "https://cache.numtide.com"
+        "https://cachemeral.cachix.org"
+        "https://nvf.cachix.org"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
+        "cachemeral.cachix.org-1:sna/8t0vcw1ZwpocvCSLIYmEP5XcishTkCOybV0Hh44="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
       ];
 
       builders-use-substitutes = true;
