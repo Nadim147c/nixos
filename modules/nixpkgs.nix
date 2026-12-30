@@ -15,6 +15,7 @@ let
     (lib.hasPrefix "discord" name)
     || (builtins.elem name [
       # keep-sorted start
+      "antigravity-cli"
       "mpv-cut"
       "steam"
       "steam-unwrapped"
