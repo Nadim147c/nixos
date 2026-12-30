@@ -1,4 +1,4 @@
-finputs: inal: prev: {
+_: _: prev: {
   mkInitScript =
     name: script:
     let

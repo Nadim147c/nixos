@@ -1,10 +1,9 @@
 {
-  config,
   inputs,
   ...
-}:
+}@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
   user = {
     owner = username;
     mode = "0600";

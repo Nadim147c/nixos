@@ -1,7 +1,6 @@
-# Shared glue: firewall and the first-run wiring between the apps.
-{ config, lib, ... }:
+{ lib, ... }@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
 
   indexers = [ ];
 

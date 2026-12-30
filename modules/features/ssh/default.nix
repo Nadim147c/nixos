@@ -1,6 +1,6 @@
-{ config, lib, ... }:
+{ lib, ... }@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
   inherit (lib.strings) concatMapAttrsStringSep;
 in
 {

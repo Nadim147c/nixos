@@ -1,6 +1,5 @@
 { lib, ... }:
 let
-  inherit (lib.fixedPoints) fix;
   inherit (lib.lists) singleton;
   inherit (lib.meta) getExe';
 in
@@ -8,7 +7,7 @@ in
   flake.tree.nixos.gui.kdeconnect = { pkgs, ... }: {
     programs.kdeconnect.enable = true;
 
-    hj.systemd.services.kdeconnect-indicator = fix (final: {
+    hj.systemd.services.kdeconnect-indicator = {
       enable = true;
       description = "Kdeconnect Indicator";
       requires = singleton "tray.target";
@@ -21,6 +20,6 @@ in
       serviceConfig = {
         ExecStart = getExe' pkgs.kdePackages.kdeconnect-kde "kdeconnect-indicator";
       };
-    });
+    };
   };
 }

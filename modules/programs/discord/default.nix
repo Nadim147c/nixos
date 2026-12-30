@@ -1,11 +1,10 @@
 {
-  config,
   lib,
   ...
-}:
+}@flakeArgs:
 let
   inherit (lib.lists) singleton;
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
   appId = "org.equicord.equibop";
 in
 {

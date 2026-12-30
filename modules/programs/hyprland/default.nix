@@ -1,12 +1,10 @@
 {
-  config,
   self,
-  inputs,
   lib,
   ...
-}:
+}@flakeArgs:
 let
-  inherit (config.flake.tree) hjem;
+  inherit (flakeArgs.config.flake.tree) hjem;
   inherit (builtins) attrNames readFile toJSON;
   inherit (lib) mkOption optionalString;
   inherit (lib.fixedPoints) fix;
@@ -44,7 +42,7 @@ in
         ) "hl.bind(${join " + " keys |> toJSON}, hl.dsp.exec_cmd(${toJSON exec}), ${toLua { } opts})"
       ) cfg.programs;
 
-      autostart = mapList (
+      autostarts = mapList (
         { exec, autostart, ... }: optionalString autostart "hl.dispatch(hl.dsp.exec_cmd(${toJSON exec}))"
       ) cfg.programs;
 
@@ -67,7 +65,7 @@ in
 
           hlDisplay = {
             disabled = !enable;
-            output = output;
+            inherit output;
             mode = "${toString width}x${toString height}@${toString refreshRate}";
             position = "${toString x}x${toString y}";
           }
@@ -105,7 +103,7 @@ in
       };
 
       config = mkIf cfg.enable {
-        programs.hyprland.events."hyprland.start" = autostart;
+        programs.hyprland.events."hyprland.start" = autostarts;
         programs.hyprland.luaConfig = mkMerge [
           (mkBefore envs)
           (mkBefore displays)

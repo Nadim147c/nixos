@@ -33,7 +33,7 @@ in
       {
         packages =
           config.scripts
-          |> mapAttrsToList (name: value: optional (value.cond pkgs) (value.script pkgs))
+          |> mapAttrsToList (_: value: optional (value.cond pkgs) (value.script pkgs))
           |> flatten;
 
         hj.xdg.config.files =

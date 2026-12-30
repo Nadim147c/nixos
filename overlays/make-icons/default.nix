@@ -1,4 +1,4 @@
-inputs: final: prev: {
+_: final: _: {
   makeIcons =
     name: inputImage:
     final.runCommand "${name}-icons"

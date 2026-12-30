@@ -25,7 +25,7 @@ in
   config.flake = {
     nixosConfigurations =
       flip mapAttrs config.configurations.nixos
-      <| (name: { module }: inputs.nixpkgs.lib.nixosSystem { modules = [ module ]; });
+      <| lib.const ({ module }: inputs.nixpkgs.lib.nixosSystem { modules = [ module ]; });
 
     checks =
       let

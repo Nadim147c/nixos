@@ -1,19 +1,17 @@
 { config, lib, ... }:
 let
   inherit (lib.attrsets) mapAttrs' nameValuePair;
-  inherit (lib.lists) singleton;
   inherit (config) fullname email;
 in
 {
   flake.tree.nixos.base.git =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     let
-      inherit (lib) getExe;
       git-svu = pkgs.runCommandLocal "git-svu" { } ''
         mkdir -p $out/bin
-        ln -s ${getExe pkgs.svu} $out/bin/git-svu
+        ln -s ${lib.getExe pkgs.svu} $out/bin/git-svu
       '';
-      cmd = pkg: text: "!${getExe pkg} ${text}";
+      cmd = pkg: text: "!${lib.getExe pkg} ${text}";
     in
     {
       packages = with pkgs; [

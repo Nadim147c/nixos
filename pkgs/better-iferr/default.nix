@@ -5,7 +5,7 @@
   nix-update-script,
 }:
 
-buildGoModule (finalAttrs: {
+buildGoModule {
   pname = "better-iferr";
   version = "0-unstable-2026-10-05";
   __structuredAttrs = true;
@@ -28,4 +28,4 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.gpl3Only;
     mainProgram = "better-iferr";
   };
-})
+}

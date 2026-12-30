@@ -7,7 +7,7 @@
   nix-update-script,
 }:
 
-buildGo127Module (finalAttrs: {
+buildGo127Module {
   pname = "ffcompress";
   version = "0-unstable-2026-11-06";
   __structuredAttrs = true;
@@ -38,4 +38,4 @@ buildGo127Module (finalAttrs: {
     maintainers = with lib.maintainers; [ Nadim147c ];
     mainProgram = "ffcompress";
   };
-})
+}

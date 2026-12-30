@@ -1,11 +1,10 @@
 {
-  config,
   inputs,
   lib,
   ...
-}:
+}@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
 in
 {
   flake.tree.nixos.server.jellyfin =

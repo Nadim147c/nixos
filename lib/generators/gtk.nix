@@ -1,4 +1,4 @@
-final: lib:
+_: lib:
 # Copied from https://github.com/snugnug/hjem-rum/blob/4194064c687bf6ca7a79cbe127cbe5a3f51ed5d5/modules/lib/generators/gtk.nix [GPL-v3]
 let
   inherit (builtins) isBool isString;

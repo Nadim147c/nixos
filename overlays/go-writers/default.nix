@@ -1,4 +1,4 @@
-inputs: final: prev: {
+_: final: prev: {
   writers = prev.writers // {
     writeGo =
       name:

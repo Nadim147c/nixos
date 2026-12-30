@@ -1,5 +1,4 @@
 {
-  self,
   inputs,
   lib,
   ...
@@ -8,8 +7,7 @@ let
   inherit (lib.attrsets) attrValues;
   inherit (lib.lists) singleton;
   inherit (lib.meta) getExe;
-  inherit (lib.modules) types;
-  inherit (lib.x) makeEnvFlag opt;
+  inherit (lib.x) makeEnvFlag;
 in
 {
   perSystem =
@@ -34,7 +32,7 @@ in
 
       packages.freeze = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
-        package = pkgs.charm-freeze.overrideAttrs (final: {
+        package = pkgs.charm-freeze.overrideAttrs (_: {
           patches = [ ./freeze-tokyonight.patch ];
           doCheck = false;
         });

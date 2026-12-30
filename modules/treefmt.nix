@@ -8,7 +8,8 @@ let
   makeEnabled = names: genAttrs names (const enabled);
 in
 {
-  perSystem = { self', ... }: {
+  perSystem = { self', inputs', ... }: {
+    packages.nib = inputs'.nib.packages.default;
     treefmt = {
       projectRootFile = "flake.nix";
 
@@ -28,6 +29,11 @@ in
       settings = {
         excludes = [ "vendor/*" ];
         formatter = {
+          nib = {
+            command = getExe inputs'.nib.packages.default;
+            options = [ "check" ];
+            includes = [ "*.nix" ];
+          };
           "topiary-nushell" = {
             command = getExe self'.packages.nu-formatter;
             options = [ "format" ];

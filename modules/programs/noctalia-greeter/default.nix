@@ -1,10 +1,9 @@
 {
-  config,
   lib,
   ...
-}:
+}@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
   inherit (lib) singleton;
 in
 {
@@ -20,7 +19,7 @@ in
         };
         cursor = {
           theme = config.cursor.name;
-          size = config.cursor.size;
+          inherit (config.cursor) size;
           path = "${config.cursor.package}/share/icons";
         };
         keyboard = {
@@ -50,7 +49,7 @@ in
 
       target = "/tmp/noctalia.json";
 
-      user = config.services.greetd.settings.default_session.user;
+      inherit (config.services.greetd.settings.default_session) user;
       group =
         if config.users.users.${user}.group != "" then config.users.users.${user}.group else "greeter";
     in

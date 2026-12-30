@@ -31,7 +31,7 @@ in
         };
 
         hj.systemd.services.hyprland-set-cursor = fix (final: {
-          enable = config.programs.hyprland.enable;
+          inherit (config.programs.hyprland) enable;
           description = "Hyprland set cursor";
           partOf = singleton "graphical-session.target";
           after = final.partOf;

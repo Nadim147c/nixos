@@ -1,9 +1,8 @@
 {
   lib,
   self,
-  config,
   ...
-}:
+}@flakeArgs:
 
 let
   fancy = "Electroharmonix";
@@ -75,7 +74,7 @@ let
       # Greeting label
       {
         monitor = "";
-        text = "Hi, ${config.fullname}";
+        text = "Hi, ${flakeArgs.config.fullname}";
         color = "$on_background";
         font_size = 14;
         font_family = "${main}, ${fallback}";

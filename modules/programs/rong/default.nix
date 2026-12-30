@@ -8,6 +8,20 @@ let
   inherit (lib.lists) singleton;
   inherit (lib.meta) getExe;
   inherit (lib.strings) makeBinPath;
+  inherit (lib) mkIf;
+  inherit (lib.options) mkOption mkEnableOption;
+  inherit (lib.types)
+    attrsOf
+    bool
+    float
+    int
+    listOf
+    nullOr
+    oneOf
+    path
+    str
+    package
+    ;
 in
 {
   perSystem = { pkgs, inputs', ... }: {
@@ -40,24 +54,9 @@ in
     {
       config,
       system,
-      lib,
       ...
     }:
     let
-      inherit (lib) mkIf;
-      inherit (lib.options) mkOption mkEnableOption;
-      inherit (lib.types)
-        attrsOf
-        bool
-        float
-        int
-        listOf
-        nullOr
-        oneOf
-        path
-        str
-        package
-        ;
       cfg = config.programs.rong;
     in
     {

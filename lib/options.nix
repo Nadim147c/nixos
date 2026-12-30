@@ -1,4 +1,4 @@
-final: lib:
+_: lib:
 let
 
   inherit (lib)

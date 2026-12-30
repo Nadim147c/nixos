@@ -1,8 +1,8 @@
-{ config, lib, ... }:
+{ lib, ... }@flakeArgs:
 let
   inherit (lib.generators) toJSON;
   inherit (lib.lists) singleton;
-  inherit (config) username fullname email;
+  inherit (flakeArgs.config) username fullname email;
 in
 {
   flake.tree.nixos.base.jujutsu =

@@ -17,7 +17,7 @@ in
         type = attrsOf (submodule {
           options = {
             enable = opt.bool true;
-            primary = opt.bool (attrValues cfg |> length |> (x: (x == 1)));
+            primary = opt.bool (attrValues cfg |> length |> (x: x == 1));
             refreshRate = opt.num 60;
             width = opt.int 1920;
             height = opt.int 1080;

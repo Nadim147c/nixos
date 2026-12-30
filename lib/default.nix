@@ -6,8 +6,6 @@ let
     optional
     const
     genAttrs
-    getExe
-    getExe'
     toList
     mapAttrsToList
     ;
@@ -49,7 +47,7 @@ rec {
   quote = x: ''"${x}"'';
 
   makeEnvFlag = name: {
-    data = "\${name}";
+    data = "\$${name}";
     esc-fn = quote;
   };
 
@@ -63,7 +61,7 @@ rec {
       strVal = fromJSON v;
       forceFloat = i: if isFloat i then i else i + 0.5 - 0.5;
     in
-    assert (isNumber v || isString v);
+    assert isNumber v || isString v;
     if isString v then
       forceFloat strVal
     else if isInt v then
@@ -78,7 +76,7 @@ rec {
       floatComponents = splitString "." (toString f);
       int = toInt (head floatComponents);
     in
-    assert (isFloat f);
+    assert isFloat f;
     int;
 
   # Round float to upper integer
@@ -88,7 +86,7 @@ rec {
       int = div' f 1;
       inc = if mod' f 1 > 0 then 1 else 0;
     in
-    assert (isFloat f);
+    assert isFloat f;
     int + inc;
 
   # Round float to closest integer
@@ -98,14 +96,14 @@ rec {
       int = div' f 1;
       inc = if mod' f 1 >= 0.5 then 1 else 0;
     in
-    assert (isFloat f);
+    assert isFloat f;
     int + inc;
 
   # Integer division for floats
   div' =
     n: d:
-    assert (isNumber n);
-    assert (isNumber d);
+    assert isNumber n;
+    assert isNumber d;
     floor (builtins.div (toFloat n) (toFloat d));
 
   # Module operator implementation for floats
@@ -114,8 +112,8 @@ rec {
     let
       f = div' n d;
     in
-    assert (isNumber n);
-    assert (isNumber d);
+    assert isNumber n;
+    assert isNumber d;
     n - (toFloat f) * d;
 
   /*

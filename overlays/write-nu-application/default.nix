@@ -1,4 +1,4 @@
-finputs: inal: prev: {
+_: _: prev: {
   writeNuApplication =
     {
       name,
@@ -20,7 +20,7 @@ finputs: inal: prev: {
             $env.PATH = [ ${paths} ]
           '';
 
-      content = if (text != "") then text else builtins.readFile source;
+      content = if text != "" then text else builtins.readFile source;
     in
     prev.writers.writeNuBin name /* nu */ ''
       ${prefix}

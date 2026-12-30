@@ -1,6 +1,6 @@
-{ config, lib, ... }:
+{ lib, ... }@flakeArgs:
 let
-  inherit (config) username;
+  inherit (flakeArgs.config) username;
   inherit (builtins) attrValues;
   inherit (lib.attrsets) mapAttrs mapAttrs' nameValuePair;
   inherit (lib.generators) toKeyValue;
@@ -19,12 +19,11 @@ in
       media = category: "${config.hj.directory}/media/${category}";
       files = category: "${config.hj.directory}/files/${category}";
       dirs = {
+        inherit download projects;
         desktop = files "desktop";
         documents = files "documents";
-        download = download;
         music = media "music";
         pictures = media "pictures";
-        projects = projects;
         publicshare = files "public-share";
         templates = files "templates";
         videos = media "videos";

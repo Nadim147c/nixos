@@ -66,12 +66,12 @@ in
               hidden ? false,
               path ? null,
               url ?
-                if (path != null) then
+                if path != null then
                   "file://${path}"
                 else
                   throw "makeUserPlaces: Either 'url' or 'path' must be specified for bookmark '${name}'",
             }:
-            assert (isBool hidden);
+            assert isBool hidden;
             ''
               <bookmark href="${url}">
                 <title>${name}</title>

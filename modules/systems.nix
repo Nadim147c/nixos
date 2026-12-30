@@ -17,10 +17,10 @@ in
   flake.tree.nixos.base.common =
     { pkgs, ... }:
     let
-      system = pkgs.stdenv.hostPlatform.system;
+      inherit (pkgs.stdenv.hostPlatform) system;
     in
     {
-      _module.args.system = pkgs.stdenv.hostPlatform.system;
+      _module.args.system = system;
       # Following snippet is copied from flake-parts
       _module.args.inputs' = mapAttrs (
         inputName: input:

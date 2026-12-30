@@ -1,6 +1,6 @@
-inputs: final: prev: {
+inputs: _final: prev: {
   unstable = import inputs.unstable {
-    system = prev.stdenv.hostPlatform.system;
-    config = prev.config;
+    inherit (prev.stdenv.hostPlatform) system;
+    inherit (prev) config;
   };
 }
