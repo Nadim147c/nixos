@@ -20,8 +20,8 @@ in
         in
         installPolicies (final: {
           # EXTENSIONS
-          ExtensionInstallBlocklist = lib.singleton "*";
-          ExtensionInstallAllowlist = final.ExtensionInstallForcelist;
+          # ExtensionInstallBlocklist = lib.singleton "*";
+          # ExtensionInstallAllowlist = final.ExtensionInstallForcelist;
           ExtensionInstallForcelist = [
             "gdnpnkfophbmbpcjdlbiajpkgdndlino" # Infy Scroll
             "jinjaccalgkegednnccohejagnlnfdag" # Violentmonkey
