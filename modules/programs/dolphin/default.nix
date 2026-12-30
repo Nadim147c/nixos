@@ -23,6 +23,7 @@ in
       makeQtPluginPrefix = packages: makePrefix "QT_PLUGIN_PATH" (makeQtPluginPath packages);
 
       dependencies = with pkgs.kdePackages; [
+        ark
         ffmpegthumbs
         kdegraphics-thumbnailers
         qtsvg
