@@ -7,6 +7,11 @@ on:
         description: "Update flake.lock before building cache"
         type: boolean
         default: true
+      attr:
+        description: "Single flake attribute to build and cache (skips build-cache script)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -52,5 +57,12 @@ jobs:
             echo "No flake.lock changes."
           fi
 
+      - name: Build and cache single attribute
+        if: inputs.attr != ''
+        env:
+          ATTR: ${{ inputs.attr }}
+        run: nix build -- "$ATTR"
+
       - name: Build and cache missing packages
+        if: inputs.attr == ''
         run: nix run .#build-cache
