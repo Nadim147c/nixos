@@ -57,6 +57,11 @@
       inputs.topiary-nushell.follows = "topiary-nushell";
       inputs.tree-sitter-nu.follows = "tree-sitter-nu";
     };
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "unstable";
+      inputs.fenix.follows = "";
+    };
     nix-flatpak.url = "https://flakehub.com/f/gmodena/nix-flatpak/*";
     nix-index-database = {
       url = "github:nix-community/nix-index-database";

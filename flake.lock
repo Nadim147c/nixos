@@ -243,6 +243,27 @@
         "type": "github"
       }
     },
+    "nib": {
+      "inputs": {
+        "fenix": [],
+        "nixpkgs": [
+          "unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798569778,
+        "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
+        "owner": "manic-systems",
+        "repo": "nib",
+        "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "nib",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -427,6 +448,7 @@
         "iets": "iets",
         "import-tree": "import-tree",
         "memify": "memify",
+        "nib": "nib",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
         "nixcord": "nixcord",

@@ -1,4 +1,4 @@
-{ self, lib, ... }:
+{ inputs, lib, ... }:
 let
   inherit (lib) singleton mkForce;
   inherit (lib.meta) getExe;
@@ -101,6 +101,21 @@ in
             harper.enable = false;
           };
           otter-nvim.enable = true;
+          servers.nib = {
+            enable = true;
+            cmd = [
+              (lib.getExe inputs.nib.packages.${system}.default)
+              "lsp"
+            ];
+            filetypes = lib.singleton "nix";
+            root_markers = [
+              ".nib.toml"
+              ".nib"
+              "flake.nix"
+              ".git"
+              ".jj"
+            ];
+          };
           servers.nimlangserver = {
             inherit (config.vim.lsp.servers.nimlsp) root_dir;
             filetypes = singleton "nim";
@@ -122,10 +137,10 @@ in
           };
           servers."*" = {
             on_attach = mkLuaInline /* lua */ ''
-                function(_, bufnr)
+              function(_, bufnr)
                 local function opts(desc)
-                return { buffer = bufnr, desc = "LSP " .. desc }
-              end
+                  return { buffer = bufnr, desc = "LSP " .. desc }
+                end
 
                 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
                 vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
@@ -148,7 +163,7 @@ in
 
                 vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts("Code action"))
                 vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("Show references"))
-                end
+              end
             '';
           };
         };
