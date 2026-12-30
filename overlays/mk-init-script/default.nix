@@ -1,18 +1,18 @@
-_: _: prev: {
+_: _: pkgs: {
   mkInitScript =
-    name: script:
-    let
-      inlined = prev.lib.escapeShellArg script;
-    in
-    prev.runCommand name
-      {
-        nativeBuildInputs = with prev; [
-          sd
-          ripgrep
-          writableTmpDirAsHomeHook
-        ];
-      }
-      ''
-        bash -c ${inlined} > $out
-      '';
+    {
+      extension,
+      targetShell,
+      userDirs,
+    }:
+    name: initScript:
+    pkgs.callPackage ./package.nix {
+      inherit
+        extension
+        targetShell
+        userDirs
+        name
+        initScript
+        ;
+    };
 }

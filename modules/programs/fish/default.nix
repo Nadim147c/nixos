@@ -10,7 +10,18 @@ in
   flake.tree.nixos.base.common =
     { config, pkgs, ... }:
     let
-      makeSource = name: value: "source ${pkgs.mkInitScript "init-${name}.fish" value}";
+      makeFishInitScript = pkgs.mkInitScript {
+        extension = "fish";
+        targetShell = pkgs.fish;
+        userDirs = {
+          home = config.hj.directory;
+          config = config.hj.xdg.config.directory;
+          cache = config.hj.xdg.cache.directory;
+          data = config.hj.xdg.data.directory;
+          state = config.hj.xdg.state.directory;
+        };
+      };
+      makeSource = name: value: "source ${makeFishInitScript name value}";
       extraInit = concatMapAttrsStringSep "\n" makeSource config.programs.fish.init;
     in
     {

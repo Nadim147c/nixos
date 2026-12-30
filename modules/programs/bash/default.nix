@@ -9,7 +9,21 @@ in
   flake.tree.nixos.base.common =
     { config, pkgs, ... }:
     let
-      makeSource = name: value: "source ${pkgs.mkInitScript "init-${name}.bash" value}";
+      makeSource =
+        let
+          makeBashInitScript = pkgs.mkInitScript {
+            targetShell = pkgs.bash;
+            extension = "bash";
+            userDirs = {
+              home = config.hj.directory;
+              config = config.hj.xdg.config.directory;
+              cache = config.hj.xdg.cache.directory;
+              data = config.hj.xdg.data.directory;
+              state = config.hj.xdg.state.directory;
+            };
+          };
+        in
+        name: value: "source ${makeBashInitScript name value}";
       extraInit = concatMapAttrsStringSep "\n" makeSource config.programs.bash.init;
     in
     {

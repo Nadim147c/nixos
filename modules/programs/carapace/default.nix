@@ -23,7 +23,7 @@ in
     { system, ... }:
     let
       inherit (self.packages.${system}) carapace;
-      init = "${getExe carapace} init";
+      init = "${getExe carapace} _carapace";
     in
     {
       packages = singleton carapace;
@@ -31,19 +31,19 @@ in
       # XDG_CONFIG_HOME/carapace/bin to path
       programs = {
         bash.init.carapace = ''
-          ${init} bash | sed '/\/homeless-shelter/d'
+          ${init} bash
         '';
 
         zsh.init.carapace = ''
-          ${init} zsh | sed '/\/homeless-shelter/d'
+          ${init} zsh
         '';
 
         fish.init.carapace = ''
-          ${init} fish | sed '/\/homeless-shelter/d'
+          ${init} fish
         '';
 
         nushell.init.carapace = ''
-          ${init} nushell | sed '/\/homeless-shelter/d'
+          ${init} nushell
         '';
       };
     };

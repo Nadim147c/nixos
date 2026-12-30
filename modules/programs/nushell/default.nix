@@ -20,7 +20,21 @@ in
       inherit (config.environment) shellAliases;
       cfg = config.programs.nushell;
 
-      makeSource = name: value: "source ${pkgs.mkInitScript "init-${name}.nu" value}";
+      makeSource =
+        let
+          makeNuInitScript = pkgs.mkInitScript {
+            extension = "nu";
+            targetShell = pkgs.nushell;
+            userDirs = {
+              home = config.hj.directory;
+              config = config.hj.xdg.config.directory;
+              cache = config.hj.xdg.cache.directory;
+              data = config.hj.xdg.data.directory;
+              state = config.hj.xdg.state.directory;
+            };
+          };
+        in
+        name: value: "source ${makeNuInitScript name value}";
       extraInit = concatMapAttrsStringSep "\n" makeSource cfg.init;
       sources = lib.concatMapStringsSep "\n" (file: "source ${file}") cfg.sources;
       alias =

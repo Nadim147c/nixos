@@ -10,7 +10,22 @@ in
   flake.tree.nixos.base.common =
     { config, pkgs, ... }:
     let
-      makeSource = name: value: "source ${pkgs.mkInitScript "init-${name}.zsh" value}";
+      makeSource =
+        let
+          makeZshInitScript = pkgs.mkInitScript {
+            targetShell = pkgs.zsh;
+            extension = "zsh";
+            userDirs = {
+              home = config.hj.directory;
+              config = config.hj.xdg.config.directory;
+              cache = config.hj.xdg.cache.directory;
+              data = config.hj.xdg.data.directory;
+              state = config.hj.xdg.state.directory;
+            };
+          };
+        in
+        name: value: "source ${makeZshInitScript name value}";
+
       extraInit = concatMapAttrsStringSep "\n" makeSource config.programs.zsh.init;
 
       isPluginZSH = p: (builtins.match ".*\\.plugin\\.zsh" p) != null;
