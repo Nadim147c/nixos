@@ -52,5 +52,9 @@
           ];
         };
       };
+
+      hj.xdg.mime-apps = lib.x.genMimes "io.github.nolight132.sonora.desktop" [
+        "x-scheme-handler/spotify"
+      ];
     };
 }
