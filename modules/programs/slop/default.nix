@@ -56,8 +56,9 @@ in
           Use modern CLI tools instead of legacy equivalents:
           - Use `rg` instead of `grep` for searching file contents.
           - Use `fd` instead of `find` for finding files and directories.
-          - Use `jq` instead of `python -m json.tool` for inspecting or transforming JSON.
+          - Use `jq/yq` instead of `python -m json.tool` for inspecting or transforming JSON.
           - Use `jj` instead of `git` for version control operations.
+          - Use `iets nix fmt` when available.
         '';
         settings = opt.attrs.recursive settings;
         skills = opt.attrs.any {
@@ -77,6 +78,7 @@ in
         paths = opt.list.pkg (
           with pkgs;
           [
+            yq
             jq
             ripgrep
             fd
