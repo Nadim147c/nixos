@@ -1,11 +1,30 @@
 {
+  inputs,
   lib,
   ...
 }:
 {
-  perSystem = { inputs', ... }: {
-    packages.discord = inputs'.nixcord.packages.discord-phoenix.override {
-      inherit (inputs'.nixcord.packages) sunbird;
+  perSystem = { inputs', pkgs, ... }: {
+    packages.discord = inputs.wrappers.lib.wrapPackage {
+      inherit pkgs;
+      package = inputs'.nixcord.packages.discord-phoenix.override {
+        inherit (inputs'.nixcord.packages) sunbird;
+      };
+      prefixVar =
+        let
+          # NUKE for performance
+          xdg-mime = pkgs.writeShellScriptBin "xdg-mime" ''
+            if [[ "$1" == "query" && "$2" == "default" && "$3" == x-scheme-handler/discord-* ]]; then
+              exit 0
+            fi
+            exec ${pkgs.xdg-utils}/bin/xdg-mime "$@"
+          '';
+        in
+        lib.singleton [
+          "PATH"
+          ":"
+          "${xdg-mime}/bin"
+        ];
     };
   };
 
